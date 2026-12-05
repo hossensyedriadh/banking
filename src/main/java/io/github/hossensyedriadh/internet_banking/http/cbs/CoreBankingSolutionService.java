@@ -9,6 +9,7 @@ import io.github.hossensyedriadh.internet_banking.http.cbs.model.*;
 import jakarta.validation.Valid;
 import lombok.extern.log4j.Log4j2;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.ParameterizedTypeReference;
@@ -240,11 +241,12 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public List<CbsCardInfoResponse> fetchCardList() {
+    public List<CbsCardInfoResponse> fetchCardList(@Nullable Long accountId) {
         Long cbsCustomerId = this.customerIdentityService.getCbsCustomerId();
 
         try {
             return this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cards/for-customer/{customerId}")
+                            .queryParamIfPresent("accountId", Optional.ofNullable(accountId))
                             .build(cbsCustomerId))
                     .retrieve().body(new ParameterizedTypeReference<>() {
                     });
@@ -257,7 +259,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public List<CbsCardInfoResponse> fetchCardList(@NonNull Long accountId) {
+    /*public List<CbsCardInfoResponse> fetchCardList(@NonNull Long accountId) {
         try {
             return this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cards/for-account/{id}")
                             .build(accountId))
@@ -270,7 +272,7 @@ public class CoreBankingSolutionService {
             log.error("CBS/Gateway returned invalid response for Card information list by account [ID: {}] fetch", accountId, e);
             throw new CoreBankingCommunicationException("Failed to fetch card information", e);
         }
-    }
+    }*/
 
     public Optional<CbsCardInfoResponse> fetchCard(@NonNull String pan) {
         String lastFour = pan.substring(Math.max(0, pan.length() - 4));

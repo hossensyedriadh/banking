@@ -46,7 +46,7 @@ class CardServiceImpl implements CardService {
 
     @Override
     public List<CardInfoModel> fetchCards(Long accountId, CardStatus status) {
-        List<CbsCardInfoResponse> cards = accountId != null ? this.coreBankingSolution.fetchCardList(accountId) : this.coreBankingSolution.fetchCardList();
+        List<CbsCardInfoResponse> cards = this.coreBankingSolution.fetchCardList(accountId);
 
         if (status != null) {
             cards = cards.stream().filter(card -> card.getStatus() == status).toList();
