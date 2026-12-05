@@ -95,13 +95,6 @@ public class InternetBankingRoutesConfiguration {
                                 .filter(this.delegatedTokenGatewayFilterFactory
                                         .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_INFO_LIST))))
                         .uri(cbsBaseUrl))
-                .route("internet-banking-card-info-list-by-account", r -> r.path(InternetBankingEndpoints.CARD_INFO_LIST_BY_ACCOUNT)
-                        .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
-                                        InternetBankingEndpoints.CARD_INFO_LIST_BY_ACCOUNT_REWRITE,
-                                        CbsEndpoints.CARD_INFO_LIST_BY_ACCOUNT_REWRITE)
-                                .filter(this.delegatedTokenGatewayFilterFactory
-                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_INFO_LIST))))
-                        .uri(cbsBaseUrl))
                 .route("internet-banking-card-info-by-id", r -> r.path(InternetBankingEndpoints.CARD_INFO_BY_ID)
                         .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
                                         InternetBankingEndpoints.CARD_INFO_BY_ID_REWRITE,

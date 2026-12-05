@@ -36,9 +36,6 @@ public final class InternetBankingEndpoints {
     public static final String CARD_INFO_LIST_BY_CUSTOMER = BASE + "/cards/for-customer/{customerId}";
     public static final String CARD_INFO_LIST_BY_CUSTOMER_REWRITE = BASE + "/cards/for-customer/(?<customerId>[^/]+)";
 
-    public static final String CARD_INFO_LIST_BY_ACCOUNT = BASE + "/cards/for-account/{id}";
-    public static final String CARD_INFO_LIST_BY_ACCOUNT_REWRITE = BASE + "/cards/for-account/(?<id>[^/]+)";
-
     public static final String CARD_INFO_BY_ID = BASE + "/cards/{id}";
     public static final String CARD_INFO_BY_ID_REWRITE = BASE + "/cards/(?<id>[^/]+)";
 
