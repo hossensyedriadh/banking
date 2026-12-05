@@ -6,6 +6,7 @@ import io.github.hossensyedriadh.internet_banking.exception.CoreBankingCommunica
 import io.github.hossensyedriadh.internet_banking.exception.CoreBankingException;
 import io.github.hossensyedriadh.internet_banking.exception.CoreBankingTransactionNotFoundException;
 import io.github.hossensyedriadh.internet_banking.http.cbs.model.*;
+import jakarta.validation.Valid;
 import lombok.extern.log4j.Log4j2;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,17 +40,10 @@ public class CoreBankingSolutionService {
         Long cbsCustomerId = principalIdentity.getCustomerIdentity().getCbsCustomerId();
 
         try {
-            List<CbsAccountResponse> accounts = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/accounts/customer/{customerId}/list")
+            return this.restClient.get().uri(uriBuilder -> uriBuilder.path("/accounts/customer/{customerId}/list")
                             .build(cbsCustomerId))
                     .retrieve().body(new ParameterizedTypeReference<>() {
                     });
-
-            if (accounts == null) {
-                log.error("CBS/Gateway returned empty response for accounts information fetch for Customer [CBS Customer ID: {}]", cbsCustomerId);
-                throw new CoreBankingException("Failed to fetch account information");
-            }
-
-            return accounts;
         } catch (RestClientResponseException e) {
             log.error("CBS/Gateway returned HTTP {} while trying to fetch bank account mappings of CBS Customer [ID: {}]", e.getStatusCode().value(), cbsCustomerId, e);
             throw new CoreBankingException("Failed to fetch bank accounts", HttpStatus.resolve(e.getStatusCode().value()), e);
@@ -59,18 +53,13 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public CbsAccountResponse fetchAccountInfo(@NonNull Long accountId) {
+    public Optional<CbsAccountResponse> fetchAccountInfo(@NonNull Long accountId) {
         try {
-            CbsAccountResponse accountResponse = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/accounts/{id}")
+            CbsAccountResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/accounts/{id}")
                             .build(accountId))
                     .retrieve().body(CbsAccountResponse.class);
 
-            if (accountResponse == null) {
-                log.error("CBS/Gateway returned empty response for Account [ID: {}] information fetch", accountId);
-                throw new CoreBankingException("Failed to fetch account information");
-            }
-
-            return accountResponse;
+            return Optional.ofNullable(response);
         } catch (RestClientResponseException e) {
             log.error("CBS/Gateway returned HTTP {} while trying to fetch Account [ID: {}] information", e.getStatusCode().value(), accountId, e);
             throw new CoreBankingException("Failed to fetch account information", HttpStatus.resolve(e.getStatusCode().value()), e);
@@ -80,18 +69,13 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public CbsAccountResponse fetchAccountInfo(@NonNull String accountNumber) {
+    public Optional<CbsAccountResponse> fetchAccountInfo(@NonNull String accountNumber) {
         try {
-            CbsAccountResponse accountResponse = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/accounts/account-number/{number}")
+            CbsAccountResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/accounts/account-number/{number}")
                             .build(accountNumber))
                     .retrieve().body(CbsAccountResponse.class);
 
-            if (accountResponse == null) {
-                log.error("CBS/Gateway returned empty response for Account [Account Number: {}] information fetch", accountNumber);
-                throw new CoreBankingException("Failed to fetch account information");
-            }
-
-            return accountResponse;
+            return Optional.ofNullable(response);
         } catch (RestClientResponseException e) {
             log.error("CBS/Gateway returned HTTP {} while trying to fetch Account [Account Number: {}] information", e.getStatusCode().value(), accountNumber, e);
             throw new CoreBankingException("Failed to fetch account information", HttpStatus.resolve(e.getStatusCode().value()), e);
@@ -101,18 +85,13 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public CbsAccountBalanceResponse fetchAccountBalance(@NonNull Long accountId) {
+    public Optional<CbsAccountBalanceResponse> fetchAccountBalance(@NonNull Long accountId) {
         try {
             CbsAccountBalanceResponse balanceResponse = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/accounts/{accountId}/balance")
                             .build(accountId))
                     .retrieve().body(CbsAccountBalanceResponse.class);
 
-            if (balanceResponse == null) {
-                log.error("CBS/Gateway returned empty response for Account [ID: {}] balance fetch", accountId);
-                throw new CoreBankingException("Failed to fetch account balance");
-            }
-
-            return balanceResponse;
+            return Optional.ofNullable(balanceResponse);
         } catch (RestClientResponseException e) {
             log.error("CBS/Gateway returned HTTP {} while trying to fetch Account Balance [Account ID: {}] information", e.getStatusCode().value(), accountId, e);
             throw new CoreBankingException("Failed to fetch account balance", HttpStatus.resolve(e.getStatusCode().value()), e);
@@ -122,18 +101,13 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public CbsAccountProductResponse fetchAccountProductInfo(@NonNull Long productId) {
+    public Optional<CbsAccountProductResponse> fetchAccountProductInfo(@NonNull Long productId) {
         try {
             CbsAccountProductResponse productResponse = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/account-products/{id}")
                             .build(productId))
                     .retrieve().body(CbsAccountProductResponse.class);
 
-            if (productResponse == null) {
-                log.error("CBS/Gateway returned empty response for Account Product [ID: {}] information fetch", productId);
-                throw new CoreBankingException("Failed to fetch account product information");
-            }
-
-            return productResponse;
+            return Optional.ofNullable(productResponse);
         } catch (RestClientResponseException e) {
             log.error("CBS/Gateway returned HTTP {} while trying to fetch Account Product [ID: {}] information", e.getStatusCode().value(), productId, e);
             throw new CoreBankingException("Failed to fetch account product information", HttpStatus.resolve(e.getStatusCode().value()), e);
@@ -143,18 +117,13 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public CbsCurrencyResponse fetchCurrencyInfo(@NonNull Long currencyId) {
+    public Optional<CbsCurrencyResponse> fetchCurrencyInfo(@NonNull Long currencyId) {
         try {
             CbsCurrencyResponse currencyResponse = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/currencies/{id}")
                             .build(currencyId))
                     .retrieve().body(CbsCurrencyResponse.class);
 
-            if (currencyResponse == null) {
-                log.error("CBS/Gateway returned empty response for Currency [ID: {}] information fetch", currencyId);
-                throw new CoreBankingException("Failed to fetch currency information");
-            }
-
-            return currencyResponse;
+            return Optional.ofNullable(currencyResponse);
         } catch (RestClientResponseException e) {
             log.error("CBS/Gateway returned HTTP {} while trying to fetch Currency [ID: {}] information", e.getStatusCode().value(), currencyId, e);
             throw new CoreBankingException("Failed to fetch currency information", HttpStatus.resolve(e.getStatusCode().value()), e);
@@ -164,18 +133,13 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public CbsBranchResponse fetchBranchInfo(@NonNull Long branchId) {
+    public Optional<CbsBranchResponse> fetchBranchInfo(@NonNull Long branchId) {
         try {
             CbsBranchResponse branchResponse = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/branches/{id}")
                             .build(branchId))
                     .retrieve().body(CbsBranchResponse.class);
 
-            if (branchResponse == null) {
-                log.error("CBS/Gateway returned empty response for Branch [ID: {}] information fetch", branchId);
-                throw new CoreBankingException("Failed to fetch branch information");
-            }
-
-            return branchResponse;
+            return Optional.ofNullable(branchResponse);
         } catch (RestClientResponseException e) {
             log.error("CBS/Gateway returned HTTP {} while trying to fetch Branch [ID: {}] information", e.getStatusCode().value(), branchId, e);
             throw new CoreBankingException("Failed to fetch branch information", HttpStatus.resolve(e.getStatusCode().value()), e);
@@ -185,7 +149,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public CbsTransactionPage fetchTransactions(CbsTransactionsSearch search) {
+    public Optional<CbsTransactionPage> fetchTransactions(CbsTransactionsSearch search) {
         try {
             CbsTransactionPage response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/transactions")
                             .queryParam("from", search.from().toString()).queryParam("to", search.to().toString())
@@ -196,12 +160,7 @@ public class CoreBankingSolutionService {
                             .build())
                     .retrieve().body(CbsTransactionPage.class);
 
-            if (response == null || response.getContent() == null) {
-                log.error("CBS/Gateway returned an empty transactions response");
-                throw new CoreBankingException("CBS/Gateway returned an empty transactions response");
-            }
-
-            return response;
+            return Optional.ofNullable(response);
         } catch (RestClientResponseException e) {
             log.error("CBS/Gateway returned HTTP {} while trying to fetch transactions", e.getStatusCode().value(), e);
             throw new CoreBankingException("Failed to fetch transactions", HttpStatus.resolve(e.getStatusCode().value()), e);
@@ -213,17 +172,15 @@ public class CoreBankingSolutionService {
 
     public CbsTransactionResponse fetchTransaction(Long id) {
         try {
-            CbsTransactionResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/transactions/{id}")
+            return this.restClient.get().uri(uriBuilder -> uriBuilder.path("/transactions/{id}")
                             .build(id))
                     .retrieve().body(CbsTransactionResponse.class);
-
-            if (response == null) {
-                log.error("CBS/Gateway returned an empty transaction response");
-                throw new CoreBankingException("CBS/Gateway returned an empty transaction response");
+        } catch (RestClientResponseException e) {
+            if (e.getStatusCode().value() == 404) {
+                log.warn("CBS transaction not found [ID: {}]", id);
+                throw new CoreBankingTransactionNotFoundException("CBS transaction not found", e);
             }
 
-            return response;
-        } catch (RestClientResponseException e) {
             log.error("CBS/Gateway returned HTTP {} while trying to fetch transaction [ID: {}]", e.getStatusCode().value(), id, e);
             throw new CoreBankingException("Failed to fetch transaction", HttpStatus.resolve(e.getStatusCode().value()), e);
         } catch (RestClientException e) {
@@ -234,18 +191,10 @@ public class CoreBankingSolutionService {
 
     public CbsTransactionResponse fetchTransaction(UUID idempotencyKey, Long accountId) {
         try {
-            CbsTransactionResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder
-                            .path("/transactions/idempotency/{idempotencyKey}")
-                            .queryParam("accountId", accountId)
+            return this.restClient.get().uri(uriBuilder -> uriBuilder
+                            .path("/transactions/idempotency/{idempotencyKey}").queryParam("accountId", accountId)
                             .build(idempotencyKey))
                     .retrieve().body(CbsTransactionResponse.class);
-
-            if (response == null) {
-                log.error("CBS/Gateway returned an empty transaction response");
-                throw new CoreBankingException("CBS/Gateway returned an empty transaction response");
-            }
-
-            return response;
         } catch (RestClientResponseException e) {
             if (e.getStatusCode().value() == 404) {
                 log.warn("CBS transaction not found [Idempotency Key: {}, Account ID: {}]", idempotencyKey, accountId);
@@ -263,22 +212,155 @@ public class CoreBankingSolutionService {
 
     public CbsTransactionResponse fundTransfer(CbsFundTransferRequest fundTransferRequest) {
         try {
-            CbsTransactionResponse response = this.restClient.post().uri("/transactions/transfers")
+            return this.restClient.post().uri("/transactions/transfers")
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(fundTransferRequest).retrieve().body(CbsTransactionResponse.class);
-
-            if (response == null) {
-                log.error("CBS/Gateway returned an empty fund transfer response");
-                throw new CoreBankingException("CBS/Gateway returned an empty fund transfer response");
-            }
-
-            return response;
         } catch (RestClientResponseException e) {
             log.error("CBS/Gateway returned HTTP {} while trying to create fund transfer request", e.getStatusCode().value(), e);
             throw new CoreBankingException("Failed to transfer funds", HttpStatus.resolve(e.getStatusCode().value()), e);
         } catch (RestClientException e) {
             log.error("CBS/Gateway returned invalid response for fund transfer", e);
             throw new CoreBankingCommunicationException("Failed to transfer funds", e);
+        }
+    }
+
+    public Optional<CbsCardProductResponse> fetchCardProductInfo(@NonNull Long productId) {
+        try {
+            CbsCardProductResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/card-products/{id}")
+                            .build(productId))
+                    .retrieve().body(CbsCardProductResponse.class);
+
+            return Optional.ofNullable(response);
+        } catch (RestClientResponseException e) {
+            log.error("CBS/Gateway returned HTTP {} while trying to fetch Card Product [ID: {}] information", e.getStatusCode().value(), productId, e);
+            throw new CoreBankingException("Failed to fetch card product information", HttpStatus.resolve(e.getStatusCode().value()), e);
+        } catch (RestClientException e) {
+            log.error("CBS/Gateway returned invalid response for Card Product [ID: {}] information fetch", productId, e);
+            throw new CoreBankingCommunicationException("Failed to fetch card product information", e);
+        }
+    }
+
+    public List<CbsCardInfoResponse> fetchCardList(@NonNull Long accountId) {
+        try {
+            return this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cards/for-account/{id}")
+                            .build(accountId))
+                    .retrieve().body(new ParameterizedTypeReference<>() {
+                    });
+        } catch (RestClientResponseException e) {
+            log.error("CBS/Gateway returned HTTP {} while trying to fetch Card information list by account [ID: {}]", e.getStatusCode().value(), accountId, e);
+            throw new CoreBankingException("Failed to fetch card information", HttpStatus.resolve(e.getStatusCode().value()), e);
+        } catch (RestClientException e) {
+            log.error("CBS/Gateway returned invalid response for Card information list by account [ID: {}] fetch", accountId, e);
+            throw new CoreBankingCommunicationException("Failed to fetch card information", e);
+        }
+    }
+
+    public Optional<CbsCardInfoResponse> fetchCard(@NonNull String pan) {
+        String lastFour = pan.substring(Math.max(0, pan.length() - 4));
+
+        try {
+            CbsCardInfoResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cards/pan/{pan}")
+                    .build(pan)).retrieve().body(CbsCardInfoResponse.class);
+
+            return Optional.ofNullable(response);
+        } catch (RestClientResponseException e) {
+            log.error("CBS/Gateway returned HTTP {} while trying to fetch Card information [PAN ending with: {}]", e.getStatusCode().value(), lastFour, e);
+            throw new CoreBankingException("Failed to fetch card information", HttpStatus.resolve(e.getStatusCode().value()), e);
+        } catch (RestClientException e) {
+            log.error("CBS/Gateway returned invalid response for Card information [PAN ending with: {}] fetch", lastFour, e);
+            throw new CoreBankingCommunicationException("Failed to fetch card information", e);
+        }
+    }
+
+    public Optional<CbsCardInfoResponse> fetchCard(@NonNull Long id) {
+        try {
+            CbsCardInfoResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cards/{id}")
+                    .build(id)).retrieve().body(CbsCardInfoResponse.class);
+
+            return Optional.ofNullable(response);
+        } catch (RestClientResponseException e) {
+            log.error("CBS/Gateway returned HTTP {} while trying to fetch Card information [ID: {}]", e.getStatusCode().value(), id, e);
+            throw new CoreBankingException("Failed to fetch card information", HttpStatus.resolve(e.getStatusCode().value()), e);
+        } catch (RestClientException e) {
+            log.error("CBS/Gateway returned invalid response for Card information [ID: {}] fetch", id, e);
+            throw new CoreBankingCommunicationException("Failed to fetch card information", e);
+        }
+    }
+
+    public CbsCardInfoResponse activateCard(@NonNull @Valid CbsCardActivationRequest activationRequest) {
+        try {
+            CbsCardInfoResponse response = this.restClient.post().uri(uriBuilder -> uriBuilder.path("/cards/activataion").build())
+                    .body(activationRequest).contentType(MediaType.APPLICATION_JSON)
+                    .retrieve().body(CbsCardInfoResponse.class);
+
+            if (response == null) {
+                log.error("CBS/Gateway returned empty response for Card [ID: {}] activation", activationRequest.getCardId());
+                throw new CoreBankingException("Failed to activate card");
+            }
+
+            return response;
+        } catch (RestClientResponseException e) {
+            log.error("CBS/Gateway returned HTTP {} while trying to activate Card [ID: {}]", e.getStatusCode().value(), activationRequest.getCardId(), e);
+            throw new CoreBankingException("Failed to activate card", HttpStatus.resolve(e.getStatusCode().value()), e);
+        } catch (RestClientException e) {
+            log.error("CBS/Gateway returned invalid response for Card [ID: {}] activation", activationRequest.getCardId(), e);
+            throw new CoreBankingCommunicationException("Failed to activate card", e);
+        }
+    }
+
+    public CbsCardInfoResponse blockCard(@NonNull @Valid CbsCardBlockRequest blockRequest) {
+        try {
+            CbsCardInfoResponse response = this.restClient.post().uri(uriBuilder -> uriBuilder.path("/cards/block").build())
+                    .body(blockRequest).contentType(MediaType.APPLICATION_JSON)
+                    .retrieve().body(CbsCardInfoResponse.class);
+
+            if (response == null) {
+                log.error("CBS/Gateway returned empty response for Card [ID: {}] block", blockRequest.getCardId());
+                throw new CoreBankingException("Failed to block card");
+            }
+
+            return response;
+        } catch (RestClientResponseException e) {
+            log.error("CBS/Gateway returned HTTP {} while trying to block Card [ID: {}]", e.getStatusCode().value(), blockRequest.getCardId(), e);
+            throw new CoreBankingException("Failed to block card", HttpStatus.resolve(e.getStatusCode().value()), e);
+        } catch (RestClientException e) {
+            log.error("CBS/Gateway returned invalid response for Card [ID: {}] block", blockRequest.getCardId(), e);
+            throw new CoreBankingCommunicationException("Failed to block card", e);
+        }
+    }
+
+    public CbsCardInfoResponse unblockCard(@NonNull @Valid CbsCardUnblockRequest unblockRequest) {
+        try {
+            CbsCardInfoResponse response = this.restClient.post().uri(uriBuilder -> uriBuilder.path("/cards/unblock").build())
+                    .body(unblockRequest).contentType(MediaType.APPLICATION_JSON)
+                    .retrieve().body(CbsCardInfoResponse.class);
+
+            if (response == null) {
+                log.error("CBS/Gateway returned empty response for Card [ID: {}] unblock", unblockRequest.getCardId());
+                throw new CoreBankingException("Failed to unblock card");
+            }
+
+            return response;
+        } catch (RestClientResponseException e) {
+            log.error("CBS/Gateway returned HTTP {} while trying to unblock Card [ID: {}]", e.getStatusCode().value(), unblockRequest.getCardId(), e);
+            throw new CoreBankingException("Failed to unblock card", HttpStatus.resolve(e.getStatusCode().value()), e);
+        } catch (RestClientException e) {
+            log.error("CBS/Gateway returned invalid response for Card [ID: {}] unblock", unblockRequest.getCardId(), e);
+            throw new CoreBankingCommunicationException("Failed to unblock card", e);
+        }
+    }
+
+    public void changeCardPin(@NonNull @Valid CbsCardPinChangeRequest changeRequest) {
+        try {
+            this.restClient.post().uri(uriBuilder -> uriBuilder.path("/card-pins/change").build())
+                    .body(changeRequest).contentType(MediaType.APPLICATION_JSON)
+                    .retrieve().body(Void.class);
+        } catch (RestClientResponseException e) {
+            log.error("CBS/Gateway returned HTTP {} while trying to change Card [ID: {}] pin", e.getStatusCode().value(), changeRequest.getCardId(), e);
+            throw new CoreBankingException("Failed to change card pin", HttpStatus.resolve(e.getStatusCode().value()), e);
+        } catch (RestClientException e) {
+            log.error("CBS/Gateway returned invalid response for Card [ID: {}] pin change", changeRequest.getCardId(), e);
+            throw new CoreBankingCommunicationException("Failed to change card pin", e);
         }
     }
 }

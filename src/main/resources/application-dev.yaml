@@ -64,7 +64,7 @@ spring:
             authorization-grant-type: authorization_code
             redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
             client-name: "Internet Banking"
-            scope: [openid, profile, email, phone, offline_access, ibanking.balance.read, ibanking.branch-info.read, ibanking.account-info.list, ibanking.account-info.read, ibanking.card-info.read, ibanking.card-pin.verify, ibanking.currency-info.read, ibanking.account-product-info.read, ibanking.transfer.create, ibanking.transactions-search.read, ibanking.transaction.read]
+            scope: [openid, profile, email, phone, offline_access, ibanking.balance.read, ibanking.branch-info.read, ibanking.account-info.list, ibanking.account-info.read, ibanking.card-info.list, ibanking.card-info.read, ibanking.card-mgt.activation, ibanking.card-mgt.block, ibanking.card-mgt.unblock, ibanking.card-pin.change, ibanking.currency-info.read, ibanking.account-product-info.read, ibanking.card-product-info.read, ibanking.transfer.create, ibanking.transactions-search.read, ibanking.transaction.read]
           internet-banking-service:
             provider: "banking-iam-server"
             client-id: "${IBANKING_SERVICE_CLIENT_ID}"
