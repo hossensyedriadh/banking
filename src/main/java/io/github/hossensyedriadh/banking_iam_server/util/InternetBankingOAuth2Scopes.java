@@ -10,17 +10,24 @@ public final class InternetBankingOAuth2Scopes {
     public static final String ACCOUNT_INFO_LIST = "ibanking.account-info.list";
     public static final String ACCOUNT_INFO_READ = "ibanking.account-info.read";
     public static final String BRANCH_INFO_READ = "ibanking.branch-info.read";
+    public static final String CARD_INFO_LIST = "ibanking.card-info.list";
     public static final String CARD_INFO_READ = "ibanking.card-info.read";
-    public static final String CARD_PIN_VERIFY = "ibanking.card-pin.verify";
+    public static final String CARD_ACTIVATION = "ibanking.card-mgt.activation";
+    public static final String CARD_BLOCK = "ibanking.card-mgt.block";
+    public static final String CARD_UNBLOCK = "ibanking.card-mgt.unblock";
+    public static final String CARD_PIN_CHANGE = "ibanking.card-pin.change";
     public static final String CURRENCY_INFO_READ = "ibanking.currency-info.read";
     public static final String ACCOUNT_PRODUCT_INFO_READ = "ibanking.account-product-info.read";
+    public static final String CARD_PRODUCT_INFO_READ = "ibanking.card-product-info.read";
     public static final String TRANSFER_CREATE = "ibanking.transfer.create";
     public static final String TRANSACTIONS_SEARCH_READ = "ibanking.transactions-search.read";
     public static final String TRANSACTION_READ = "ibanking.transaction.read";
 
     public static Set<String> forUserClient() {
-        return Set.of(BALANCE_READ, ACCOUNT_INFO_LIST, ACCOUNT_INFO_READ, BRANCH_INFO_READ, CARD_INFO_READ, CARD_PIN_VERIFY,
-                CURRENCY_INFO_READ, ACCOUNT_PRODUCT_INFO_READ, TRANSFER_CREATE, TRANSACTIONS_SEARCH_READ, TRANSACTION_READ);
+        return Set.of(BALANCE_READ, ACCOUNT_INFO_LIST, ACCOUNT_INFO_READ, BRANCH_INFO_READ, CARD_INFO_LIST,
+                CARD_INFO_READ, CARD_ACTIVATION, CARD_BLOCK, CARD_UNBLOCK, CARD_PIN_CHANGE,
+                CURRENCY_INFO_READ, ACCOUNT_PRODUCT_INFO_READ, CARD_PRODUCT_INFO_READ, TRANSFER_CREATE,
+                TRANSACTIONS_SEARCH_READ, TRANSACTION_READ);
     }
 
     public static Set<String> forMachineClient() {
