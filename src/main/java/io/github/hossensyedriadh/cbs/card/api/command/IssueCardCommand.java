@@ -19,6 +19,10 @@ public class IssueCardCommand implements Serializable {
     private Long accountId;
 
     @NotNull
+    @JsonProperty("customer_id")
+    private Long customerId;
+
+    @NotNull
     @JsonProperty("card_product_id")
     private Long cardProductId;
 }
