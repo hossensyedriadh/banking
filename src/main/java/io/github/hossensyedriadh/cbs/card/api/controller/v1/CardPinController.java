@@ -69,6 +69,7 @@ public class CardPinController {
                     @ApiResponse(responseCode = "404", description = "Card not found", content = @Content)
             }
     )
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CARD_PIN_CHANGE)")
     @PostMapping(value = "/pin-change", consumes = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity<Void> changePin(@RequestBody ChangeCardPinCommand command) {
         this.cardPinService.changePin(command);

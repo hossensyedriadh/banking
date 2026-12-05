@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.propertyeditors.StringTrimmerEditor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -64,6 +65,7 @@ public class CardProductController {
                     @ApiResponse(responseCode = "200", description = "OK", content = @Content(schema = @Schema(implementation = CardProductView.class))),
                     @ApiResponse(responseCode = "404", description = "Card product not found", content = @Content)
             })
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CARD_PRODUCT_READ)")
     @GetMapping("/{id}")
     public ResponseEntity<CardProductView> getCardProductById(@PathVariable("id") Long id) {
         Optional<CardProductView> cardProductView = this.cardProductService.getCardProduct(id);
@@ -79,6 +81,7 @@ public class CardProductController {
                     @ApiResponse(responseCode = "200", description = "OK", content = @Content(schema = @Schema(implementation = CardProductView.class))),
                     @ApiResponse(responseCode = "404", description = "Card product not found", content = @Content)
             })
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CARD_PRODUCT_READ)")
     @GetMapping("/code/{code}")
     public ResponseEntity<CardProductView> getCardProductByCode(@PathVariable("code") String code) {
         Optional<CardProductView> cardProductView = this.cardProductService.getCardProductByCode(code);

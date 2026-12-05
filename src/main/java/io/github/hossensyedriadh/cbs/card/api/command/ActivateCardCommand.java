@@ -5,7 +5,7 @@ import io.github.hossensyedriadh.cbs.card.api.validation.ValidCardPin;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.validator.constraints.LuhnCheck;
+import org.hibernate.validator.constraints.CreditCardNumber;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -22,7 +22,7 @@ public class ActivateCardCommand implements Serializable {
     private Long cardId;
 
     @NotBlank
-    @LuhnCheck
+    @CreditCardNumber
     @Pattern(regexp = "^[0-9]+$", message = "Only digits (0-9) allowed")
     @Size(min = 15, max = 16)
     @JsonProperty("card_number")
