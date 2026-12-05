@@ -8,10 +8,16 @@ public final class CbsOAuth2Scopes {
     public static final String ACCOUNT_LIST = "cbs.account.list";
     public static final String ACCOUNT_READ = "cbs.account.read";
     public static final String BRANCH_READ = "cbs.branch.read";
+    public static final String CARD_LIST = "cbs.card.list";
     public static final String CARD_READ = "cbs.card.read";
+    public static final String CARD_ACTIVATION = "cbs.card.activation";
+    public static final String CARD_TEMP_BLOCK = "cbs.card.temp-block";
+    public static final String CARD_TEMP_UNBLOCK = "cbs.card.temp-unblock";
     public static final String CARD_PIN_VERIFY = "cbs.card-pin.verify";
+    public static final String CARD_PIN_CHANGE = "cbs.card-pin.change";
     public static final String CURRENCY_READ = "cbs.currency.read";
     public static final String ACCOUNT_PRODUCT_READ = "cbs.account-product.read";
+    public static final String CARD_PRODUCT_READ = "cbs.card-product.read";
     public static final String WITHDRAW_CREATE = "cbs.withdraw.create";
     public static final String REVERSAL_CREATE = "cbs.reversal.create";
     public static final String TRANSFER_CREATE = "cbs.transfer.create";

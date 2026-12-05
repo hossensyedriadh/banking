@@ -74,12 +74,26 @@ public class InternetBankingRoutesConfiguration {
                                 .filter(this.delegatedTokenGatewayFilterFactory
                                         .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.BRANCH_INFO_READ))))
                         .uri(cbsBaseUrl))
+                .route("internet-banking-card-product-info", r -> r.path(InternetBankingEndpoints.CARD_PRODUCT_INFO)
+                        .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CARD_PRODUCT_INFO_REWRITE,
+                                        CbsEndpoints.CARD_PRODUCT_INFO_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_PRODUCT_INFO_READ))))
+                        .uri(cbsBaseUrl))
                 .route("internet-banking-card-info-by-pan", r -> r.path(InternetBankingEndpoints.CARD_INFO_BY_PAN)
                         .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
                                         InternetBankingEndpoints.CARD_INFO_BY_PAN_REWRITE,
                                         CbsEndpoints.CARD_INFO_BY_PAN_REWRITE)
                                 .filter(this.delegatedTokenGatewayFilterFactory
                                         .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_INFO_READ))))
+                        .uri(cbsBaseUrl))
+                .route("internet-banking-card-info-list-by-account", r -> r.path(InternetBankingEndpoints.CARD_INFO_LIST)
+                        .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CARD_INFO_LIST_REWRITE,
+                                        CbsEndpoints.CARD_INFO_LIST_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_INFO_LIST))))
                         .uri(cbsBaseUrl))
                 .route("internet-banking-card-info-by-id", r -> r.path(InternetBankingEndpoints.CARD_INFO_BY_ID)
                         .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
@@ -88,12 +102,33 @@ public class InternetBankingRoutesConfiguration {
                                 .filter(this.delegatedTokenGatewayFilterFactory
                                         .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_INFO_READ))))
                         .uri(cbsBaseUrl))
-                .route("internet-banking-card-pin-verification", r -> r.path(InternetBankingEndpoints.CARD_PIN_VERIFICATION)
+                .route("internet-banking-card-activation", r -> r.path(InternetBankingEndpoints.CARD_ACTIVATION)
                         .and().method(HttpMethod.POST).filters(f -> f.rewritePath(
-                                        InternetBankingEndpoints.CARD_PIN_VERIFICATION_REWRITE,
-                                        CbsEndpoints.CARD_PIN_VERIFICATION_REWRITE)
+                                        InternetBankingEndpoints.CARD_ACTIVATION_REWRITE,
+                                        CbsEndpoints.CARD_ACTIVATION_REWRITE)
                                 .filter(this.delegatedTokenGatewayFilterFactory
-                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_PIN_VERIFY))))
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_ACTIVATION))))
+                        .uri(cbsBaseUrl))
+                .route("internet-banking-card-block", r -> r.path(InternetBankingEndpoints.CARD_BLOCK)
+                        .and().method(HttpMethod.POST).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CARD_BLOCK_REWRITE,
+                                        CbsEndpoints.CARD_TEMP_BLOCK_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_BLOCK))))
+                        .uri(cbsBaseUrl))
+                .route("internet-banking-card-unblock", r -> r.path(InternetBankingEndpoints.CARD_UNBLOCK)
+                        .and().method(HttpMethod.POST).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CARD_UNBLOCK_REWRITE,
+                                        CbsEndpoints.CARD_UNBLOCK_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_UNBLOCK))))
+                        .uri(cbsBaseUrl))
+                .route("internet-banking-card-pin-change", r -> r.path(InternetBankingEndpoints.CARD_PIN_CHANGE)
+                        .and().method(HttpMethod.POST).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CARD_PIN_CHANGE_REWRITE,
+                                        CbsEndpoints.CARD_PIN_CHANGE_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_PIN_CHANGE))))
                         .uri(cbsBaseUrl))
                 .route("internet-banking-transactions-search", r -> r.path(InternetBankingEndpoints.TRANSACTIONS_SEARCH)
                         .and().method(HttpMethod.GET).and().query("from").and().query("to").and().query("accountId")
