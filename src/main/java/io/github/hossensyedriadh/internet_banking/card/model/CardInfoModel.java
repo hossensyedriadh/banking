@@ -10,7 +10,6 @@ import tools.jackson.databind.annotation.JsonNaming;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
 @Getter
@@ -30,9 +29,11 @@ public class CardInfoModel implements Serializable {
 
     private CardNetwork cardNetwork;
 
+    private String cardHolderName;
+
     private String lastFour;
 
-    private LocalDate expiryDate;
+    private String expiry;
 
     private CardStatus status;
 

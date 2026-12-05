@@ -240,6 +240,23 @@ public class CoreBankingSolutionService {
         }
     }
 
+    public List<CbsCardInfoResponse> fetchCardList() {
+        Long cbsCustomerId = this.customerIdentityService.getCbsCustomerId();
+
+        try {
+            return this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cards/for-customer/{customerId}")
+                            .build(cbsCustomerId))
+                    .retrieve().body(new ParameterizedTypeReference<>() {
+                    });
+        } catch (RestClientResponseException e) {
+            log.error("CBS/Gateway returned HTTP {} while trying to fetch Card information list by Customer [CBS Customer ID: {}]", e.getStatusCode().value(), cbsCustomerId, e);
+            throw new CoreBankingException("Failed to fetch card information", HttpStatus.resolve(e.getStatusCode().value()), e);
+        } catch (RestClientException e) {
+            log.error("CBS/Gateway returned invalid response for Card information list for Customer [CBS Customer ID: {}]", cbsCustomerId, e);
+            throw new CoreBankingCommunicationException("Failed to fetch card information", e);
+        }
+    }
+
     public List<CbsCardInfoResponse> fetchCardList(@NonNull Long accountId) {
         try {
             return this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cards/for-account/{id}")

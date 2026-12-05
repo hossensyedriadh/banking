@@ -41,8 +41,7 @@ class CustomerIdentityServiceImpl implements CustomerIdentityService {
             throw new ResourceException("Customer identity not found", HttpStatus.NOT_FOUND);
         }
 
-        CustomerIdentityModel customerIdentityModel =
-                this.customerIdentityMapper.toModel(customerIdentityOptional.get());
+        CustomerIdentityModel customerIdentityModel = this.customerIdentityMapper.toModel(customerIdentityOptional.get());
 
         PrincipalIdentityModel model = new PrincipalIdentityModel();
         model.setName(this.getClaim("name"));
@@ -127,6 +126,7 @@ class CustomerIdentityServiceImpl implements CustomerIdentityService {
         return authentication;
     }
 
+    @Override
     public String getSubject() {
         Authentication authentication = this.getAuthentication();
 
@@ -139,6 +139,18 @@ class CustomerIdentityServiceImpl implements CustomerIdentityService {
         }
 
         throw new IllegalStateException("Unsupported authentication type");
+    }
+
+    @Override
+    public Long getCbsCustomerId() {
+        Optional<CustomerIdentity> customerIdentityOptional = this.customerIdentityRepository.findByIamSubject(this.getSubject());
+
+        if (customerIdentityOptional.isEmpty()) {
+            log.warn("Customer identity not found for IAM subject {}", this.getSubject());
+            throw new ResourceException("Customer identity not found", HttpStatus.NOT_FOUND);
+        }
+
+        return customerIdentityOptional.get().getCbsCustomerId();
     }
 
     private String getClaim(String claimName) {
