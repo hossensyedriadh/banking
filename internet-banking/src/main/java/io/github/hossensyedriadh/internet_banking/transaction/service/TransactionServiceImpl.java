@@ -1,6 +1,5 @@
 package io.github.hossensyedriadh.internet_banking.transaction.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.hossensyedriadh.internet_banking.beneficiary.model.BeneficiaryModel;
 import io.github.hossensyedriadh.internet_banking.beneficiary.service.BeneficiaryService;
 import io.github.hossensyedriadh.internet_banking.common.AccountModel;
@@ -25,8 +24,9 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
-import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
@@ -54,7 +54,7 @@ class TransactionServiceImpl implements TransactionService {
 
     @Override
     public Page<TransactionModel> fetchTransactions(CbsTransactionsSearch search) {
-        CbsTransactionPage transactionsPage = this.coreBankingSolutionService.fetchTransactions(search);
+        CbsTransactionPage transactionsPage = this.coreBankingSolutionService.fetchTransactions(search).orElse(new CbsTransactionPage());
 
         if (transactionsPage.getContent().isEmpty()) {
             return Page.empty();
@@ -66,10 +66,10 @@ class TransactionServiceImpl implements TransactionService {
         Set<Long> currencyIds = transactions.stream().map(CbsTransactionResponse::getCurrencyId).collect(Collectors.toSet());
 
         Map<Long, CompletableFuture<CbsAccountResponse>> accountFutures = accountIds.stream()
-                .collect(Collectors.toMap(Function.identity(), id -> CompletableFuture.supplyAsync(() -> this.coreBankingSolutionService.fetchAccountInfo(id), this.taskExecutor)));
+                .collect(Collectors.toMap(Function.identity(), id -> CompletableFuture.supplyAsync(() -> this.getAccount(id), this.taskExecutor)));
 
         Map<Long, CompletableFuture<CbsCurrencyResponse>> currencyFutures = currencyIds.stream()
-                .collect(Collectors.toMap(Function.identity(), id -> CompletableFuture.supplyAsync(() -> this.coreBankingSolutionService.fetchCurrencyInfo(id), this.taskExecutor)));
+                .collect(Collectors.toMap(Function.identity(), id -> CompletableFuture.supplyAsync(() -> this.getCurrency(id), this.taskExecutor)));
 
         CompletableFuture.allOf(Stream.concat(accountFutures.values().stream(), currencyFutures.values().stream()).toArray(CompletableFuture[]::new)).join();
 
@@ -92,8 +92,8 @@ class TransactionServiceImpl implements TransactionService {
     @Override
     public TransactionModel fetchTransaction(Long id) {
         CbsTransactionResponse transactionResponse = this.coreBankingSolutionService.fetchTransaction(id);
-        CbsAccountResponse accountResponse = this.coreBankingSolutionService.fetchAccountInfo(transactionResponse.getAccountId());
-        CbsCurrencyResponse currencyResponse = this.coreBankingSolutionService.fetchCurrencyInfo(transactionResponse.getCurrencyId());
+        CbsAccountResponse accountResponse = this.getAccount(transactionResponse.getAccountId());
+        CbsCurrencyResponse currencyResponse = this.getCurrency(transactionResponse.getCurrencyId());
 
         return this.prepareTransactionModel(transactionResponse, accountResponse, currencyResponse);
     }
@@ -115,7 +115,7 @@ class TransactionServiceImpl implements TransactionService {
         }
 
         BeneficiaryModel beneficiary = this.getBeneficiary(request.getBeneficiaryId());
-        CbsAccountResponse destinationAccount = this.coreBankingSolutionService.fetchAccountInfo(beneficiary.getAccountNumber());
+        CbsAccountResponse destinationAccount = this.getAccount(beneficiary.getAccountNumber());
 
         CbsFundTransferRequest cbsRequest = new CbsFundTransferRequest();
         cbsRequest.setAccountId(request.getAccountId());
@@ -139,10 +139,31 @@ class TransactionServiceImpl implements TransactionService {
 
         log.info("Fund transfer processed [Channel transaction ID: {}, CBS transaction ID: {}, Status: {}]", channelTransactionId, cbsResponse.getId(), cbsResponse.getStatus());
 
-        CbsAccountResponse accountResponse = this.coreBankingSolutionService.fetchAccountInfo(cbsResponse.getAccountId());
-        CbsCurrencyResponse currencyResponse = this.coreBankingSolutionService.fetchCurrencyInfo(cbsResponse.getCurrencyId());
+        CbsAccountResponse accountResponse = this.getAccount(cbsResponse.getAccountId());
+        CbsCurrencyResponse currencyResponse = this.getCurrency(cbsResponse.getCurrencyId());
 
         return this.prepareTransactionModel(cbsResponse, accountResponse, currencyResponse);
+    }
+
+    private CbsAccountResponse getAccount(Long accountId) {
+        return this.coreBankingSolutionService.fetchAccountInfo(accountId).orElseThrow(() -> {
+            log.warn("Account not found with ID: {}", accountId);
+            return new ResourceException("Account not found", HttpStatus.NOT_FOUND);
+        });
+    }
+
+    private CbsAccountResponse getAccount(String accountNumber) {
+        return this.coreBankingSolutionService.fetchAccountInfo(accountNumber).orElseThrow(() -> {
+            log.warn("Account not found with Account number: {}", accountNumber);
+            return new ResourceException("Account not found", HttpStatus.NOT_FOUND);
+        });
+    }
+
+    private CbsCurrencyResponse getCurrency(Long currencyId) {
+        return this.coreBankingSolutionService.fetchCurrencyInfo(currencyId).orElseThrow(() -> {
+            log.warn("Currency not found with ID: {}", currencyId);
+            return new ResourceException("Currency not found", HttpStatus.NOT_FOUND);
+        });
     }
 
     private TransactionModel prepareTransactionModel(CbsTransactionResponse transactionResponse, CbsAccountResponse accountResponse, CbsCurrencyResponse currencyResponse) {
@@ -194,13 +215,13 @@ class TransactionServiceImpl implements TransactionService {
 
         try {
             cbsResponse = this.objectMapper.readValue(transaction.getResponsePayload(), CbsTransactionResponse.class);
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             log.error("Unable to deserialize stored CBS transaction response for channel transaction ID: {}", transaction.getId());
             throw new IllegalStateException("Unable to deserialize stored CBS transaction response", e);
         }
 
-        CbsAccountResponse accountResponse = this.coreBankingSolutionService.fetchAccountInfo(cbsResponse.getAccountId());
-        CbsCurrencyResponse currencyResponse = this.coreBankingSolutionService.fetchCurrencyInfo(cbsResponse.getCurrencyId());
+        CbsAccountResponse accountResponse = this.getAccount(cbsResponse.getAccountId());
+        CbsCurrencyResponse currencyResponse = this.getCurrency(cbsResponse.getCurrencyId());
 
         return this.prepareTransactionModel(cbsResponse, accountResponse, currencyResponse);
     }
@@ -224,7 +245,7 @@ class TransactionServiceImpl implements TransactionService {
                 FundTransferRequest originalRequest = this.objectMapper.readValue(transaction.getRequestPayload(), FundTransferRequest.class);
 
                 BeneficiaryModel beneficiary = this.getBeneficiary(originalRequest.getBeneficiaryId());
-                CbsAccountResponse destinationAccount = this.coreBankingSolutionService.fetchAccountInfo(beneficiary.getAccountNumber());
+                CbsAccountResponse destinationAccount = this.getAccount(beneficiary.getAccountNumber());
 
                 CbsFundTransferRequest cbsRequest = new CbsFundTransferRequest();
                 cbsRequest.setAccountId(transaction.getCbsAccountId());
@@ -244,7 +265,7 @@ class TransactionServiceImpl implements TransactionService {
                 log.error("CBS error during transaction recovery [Channel transaction ID: {}]", transactionId, ex);
                 throw ex;
 
-            } catch (IOException ex) {
+            } catch (JacksonException ex) {
                 this.channelTransactionService.markTransactionUnknown(transactionId);
                 log.error("Unable to deserialize original transfer request [Channel transaction ID: {}]", transactionId, ex);
                 throw new IllegalStateException("Unable to recover original transfer request", ex);
@@ -263,8 +284,8 @@ class TransactionServiceImpl implements TransactionService {
 
         this.channelTransactionService.recordCbsResult(transactionId, cbsResponse);
 
-        CbsAccountResponse accountResponse = this.coreBankingSolutionService.fetchAccountInfo(cbsResponse.getAccountId());
-        CbsCurrencyResponse currencyResponse = this.coreBankingSolutionService.fetchCurrencyInfo(cbsResponse.getCurrencyId());
+        CbsAccountResponse accountResponse = this.getAccount(cbsResponse.getAccountId());
+        CbsCurrencyResponse currencyResponse = this.getCurrency(cbsResponse.getCurrencyId());
 
         return this.prepareTransactionModel(cbsResponse, accountResponse, currencyResponse);
     }

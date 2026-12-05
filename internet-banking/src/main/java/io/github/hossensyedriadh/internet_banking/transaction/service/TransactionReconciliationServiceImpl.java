@@ -1,6 +1,5 @@
 package io.github.hossensyedriadh.internet_banking.transaction.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.hossensyedriadh.internet_banking.account.enumerator.AccountStatus;
 import io.github.hossensyedriadh.internet_banking.beneficiary.model.BeneficiaryModel;
 import io.github.hossensyedriadh.internet_banking.beneficiary.service.BeneficiaryService;
@@ -16,9 +15,10 @@ import io.github.hossensyedriadh.internet_banking.transaction.entity.IbankingTra
 import io.github.hossensyedriadh.internet_banking.transaction.model.FundTransferRequest;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-
-import java.io.IOException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 @Log4j2
 @Service
@@ -88,7 +88,7 @@ public class TransactionReconciliationServiceImpl implements TransactionReconcil
 
         try {
             originalRequest = this.objectMapper.readValue(transaction.getRequestPayload(), FundTransferRequest.class);
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             log.error("Unable to deserialize original fund transfer request [Channel transaction ID: {}", transaction.getId());
             throw new IllegalStateException("Unable to deserialize original fund transfer request", e);
         }
@@ -98,7 +98,10 @@ public class TransactionReconciliationServiceImpl implements TransactionReconcil
             return new ResourceException("Beneficiary not found for fund transfer transaction");
         });
 
-        CbsAccountResponse destinationAccount = this.coreBankingSolutionService.fetchAccountInfo(beneficiary.getAccountNumber());
+        CbsAccountResponse destinationAccount = this.coreBankingSolutionService.fetchAccountInfo(beneficiary.getAccountNumber()).orElseThrow(() -> {
+            log.warn("Destination Account [Account number: {}] not found for transaction: [Channel transaction ID: {}]", beneficiary.getAccountNumber(), transaction.getId());
+            return new ResourceException("Destination account not found", HttpStatus.NOT_FOUND);
+        });
 
         if (destinationAccount.getStatus() != AccountStatus.ACTIVE) {
             log.warn("Fund transfer transaction [ID: {}] destination account [ID: {}] is not in active state", transaction.getId(), destinationAccount.getId());

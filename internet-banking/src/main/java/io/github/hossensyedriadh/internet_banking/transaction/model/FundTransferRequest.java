@@ -1,7 +1,7 @@
 package io.github.hossensyedriadh.internet_banking.transaction.model;
 
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
-import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import tools.jackson.databind.PropertyNamingStrategies;
+import tools.jackson.databind.annotation.JsonNaming;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
