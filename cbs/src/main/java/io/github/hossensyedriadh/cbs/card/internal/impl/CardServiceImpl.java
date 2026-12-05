@@ -273,7 +273,7 @@ public class CardServiceImpl implements CardService {
         switch (card.getStatus()) {
             case REPLACED -> {
                 log.warn("Card with id: {} has already been replaced", card.getId());
-                throw new ApiResourceException("Card has already been replaced", HttpStatus.BAD_REQUEST, this.httpServletRequest);
+                throw new ApiResourceException("Card has already been replaced", HttpStatus.CONFLICT, this.httpServletRequest);
             }
             case CLOSED -> {
                 log.warn("Card with id: {} is already closed", card.getId());
@@ -311,17 +311,17 @@ public class CardServiceImpl implements CardService {
 
         if (card.getStatus() == CardStatus.CLOSED) {
             log.warn("Card with id: {} is already closed", command.getCardId());
-            throw new ApiResourceException("Card is already closed", HttpStatus.BAD_REQUEST, this.httpServletRequest);
+            throw new ApiResourceException("Card is already closed", HttpStatus.CONFLICT, this.httpServletRequest);
         }
 
         if (card.getStatus() == CardStatus.PERMANENTLY_BLOCKED) {
             log.warn("Card with id: {} is already permanently blocked", command.getCardId());
-            throw new ApiResourceException("Card is already permanently blocked", HttpStatus.BAD_REQUEST, this.httpServletRequest);
+            throw new ApiResourceException("Card is already permanently blocked", HttpStatus.CONFLICT, this.httpServletRequest);
         }
 
         if (card.getStatus() == CardStatus.TEMPORARILY_BLOCKED) {
             log.warn("Card with id: {} is already temporarily blocked", command.getCardId());
-            throw new ApiResourceException("Card is already temporarily blocked", HttpStatus.BAD_REQUEST, this.httpServletRequest);
+            throw new ApiResourceException("Card is already temporarily blocked", HttpStatus.CONFLICT, this.httpServletRequest);
         }
 
         card.setStatus(CardStatus.TEMPORARILY_BLOCKED);
@@ -346,12 +346,12 @@ public class CardServiceImpl implements CardService {
 
         if (card.getStatus() == CardStatus.CLOSED) {
             log.warn("Card with id: {} is already closed", command.getCardId());
-            throw new ApiResourceException("Card is already closed", HttpStatus.BAD_REQUEST, this.httpServletRequest);
+            throw new ApiResourceException("Card is already closed", HttpStatus.CONFLICT, this.httpServletRequest);
         }
 
         if (card.getStatus() == CardStatus.PERMANENTLY_BLOCKED) {
             log.warn("Card with id: {} is already permanently blocked", command.getCardId());
-            throw new ApiResourceException("Card is already permanently blocked", HttpStatus.BAD_REQUEST, this.httpServletRequest);
+            throw new ApiResourceException("Card is already permanently blocked", HttpStatus.CONFLICT, this.httpServletRequest);
         }
 
         card.setStatus(CardStatus.PERMANENTLY_BLOCKED);
@@ -376,12 +376,17 @@ public class CardServiceImpl implements CardService {
 
         if (card.getStatus() == CardStatus.CLOSED) {
             log.warn("Card with id: {} is already closed", command.getCardId());
-            throw new ApiResourceException("Card is already closed", HttpStatus.BAD_REQUEST, this.httpServletRequest);
+            throw new ApiResourceException("Card is already closed", HttpStatus.CONFLICT, this.httpServletRequest);
+        }
+
+        if (card.getStatus() == CardStatus.PERMANENTLY_BLOCKED) {
+            log.warn("Card with id: {} is already permanently blocked", command.getCardId());
+            throw new ApiResourceException("Card is already permanently blocked", HttpStatus.CONFLICT, this.httpServletRequest);
         }
 
         if (card.getStatus() == CardStatus.ACTIVE) {
             log.warn("Card with id: {} is already active", command.getCardId());
-            throw new ApiResourceException("Card is already active", HttpStatus.BAD_REQUEST, this.httpServletRequest);
+            throw new ApiResourceException("Card is already active", HttpStatus.CONFLICT, this.httpServletRequest);
         }
 
         card.setStatus(CardStatus.ACTIVE);
@@ -406,7 +411,7 @@ public class CardServiceImpl implements CardService {
 
         if (card.getStatus() == CardStatus.CLOSED) {
             log.warn("Card with id: {} is already closed", command.getCardId());
-            throw new ApiResourceException("Card is already closed", HttpStatus.BAD_REQUEST, this.httpServletRequest);
+            throw new ApiResourceException("Card is already closed", HttpStatus.CONFLICT, this.httpServletRequest);
         }
 
         card.setStatus(CardStatus.CLOSED);

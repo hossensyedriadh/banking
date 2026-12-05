@@ -3,10 +3,12 @@ package io.github.hossensyedriadh.cbs.card.api.command;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.github.hossensyedriadh.cbs.card.api.validation.ValidCardPin;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.validator.constraints.CreditCardNumber;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -17,7 +19,12 @@ public class ChangeCardPinCommand implements Serializable {
     @Serial
     private static final long serialVersionUID = -5516222106574111340L;
 
+    @NotNull
+    @JsonProperty("card_id")
+    private Long cardId;
+
     @NotBlank
+    @CreditCardNumber
     private String pan;
 
     @NotBlank

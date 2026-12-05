@@ -48,6 +48,7 @@ public class CardController {
                     @ApiResponse(responseCode = "200", description = "List of cards associated with the account", content = @Content(array = @ArraySchema(schema = @Schema(implementation = CardView.class)))),
                     @ApiResponse(responseCode = "204", description = "No Content", content = @Content)
             })
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CARD_LIST)")
     @GetMapping("/account/{id}")
     public ResponseEntity<List<CardView>> getCards(@PathVariable("id") Long accountId) {
         List<CardView> cardViews = this.cardService.getCards(accountId);
@@ -142,6 +143,7 @@ public class CardController {
                     @ApiResponse(responseCode = "404", description = "Card not found", content = @Content)
             }
     )
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CARD_ACTIVATION)")
     @PostMapping(value = "/activation", consumes = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity<CardView> activation(@RequestBody ActivateCardCommand command) {
         CardView cardView = this.cardService.activateCard(command);
@@ -159,6 +161,7 @@ public class CardController {
                     @ApiResponse(responseCode = "404", description = "Card not found", content = @Content)
             }
     )
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CARD_TEMP_BLOCK)")
     @PostMapping(value = "/temporary-block", consumes = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity<CardView> temporaryBlockCard(@RequestBody BlockCardCommand command) {
         CardView cardView = this.cardService.temporarilyBlockCard(command);
@@ -193,6 +196,7 @@ public class CardController {
                     @ApiResponse(responseCode = "404", description = "Card not found", content = @Content)
             }
     )
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CARD_TEMP_UNBLOCK)")
     @PostMapping(value = "/unblock", consumes = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity<CardView> unblockCard(@RequestBody UnblockCardCommand command) {
         CardView cardView = this.cardService.unblockCard(command);

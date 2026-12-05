@@ -82,7 +82,7 @@ public class CardPinServiceImpl implements CardPinService {
 
         this.applicationEventPublisher.publishEvent(new CardPinSetEvent(card.getId(), cardPin.getId()));
 
-        log.info("Successfully set PIN for Card with id {}", card.getId());
+        log.info("Successfully set PIN for Card [ending with: {}] with ID {}", command.getPan().substring(Math.max(0, command.getPan().length() - 4)), card.getId());
     }
 
     @Transactional
@@ -90,11 +90,21 @@ public class CardPinServiceImpl implements CardPinService {
     public void changePin(@Valid ChangeCardPinCommand command) {
         Card card = this.getCard(command.getPan());
 
-        CardPin cardPin = this.cardPinRepository.findByCardIdForUpdate(card.getId())
-                .orElseThrow(() -> {
-                    log.warn("PIN has not been set for Card with id {}", card.getId());
-                    return new ApiResourceException("PIN has not been set for Card", HttpStatus.BAD_REQUEST);
-                });
+        if (card.getId().equals(command.getCardId())) {
+            log.warn("Card with PAN [ending with: {}] does not match supplied card id: {}", command.getPan().substring(Math.max(0, command.getPan().length() - 4)),
+                    command.getCardId());
+            throw new ApiResourceException("Card not found", HttpStatus.NOT_FOUND);
+        }
+
+        if (card.getStatus() != CardStatus.ACTIVE) {
+            log.warn("Card [ID: {}] is in {} status", card.getId(), card.getStatus().toString());
+            throw new ApiResourceException("Card is not active", HttpStatus.FORBIDDEN);
+        }
+
+        CardPin cardPin = this.cardPinRepository.findByCardIdForUpdate(card.getId()).orElseThrow(() -> {
+            log.warn("PIN has not been set for Card with id {}", card.getId());
+            return new ApiResourceException("PIN has not been set for Card", HttpStatus.FORBIDDEN);
+        });
 
         if (cardPin.getBlocked() == Boolean.TRUE) {
             log.warn("Card PIN with id: {} is blocked", cardPin.getId());
@@ -102,6 +112,7 @@ public class CardPinServiceImpl implements CardPinService {
         }
 
         if (!CardPinVerifier.verify(command.getCurrentPin(), cardPin.getPinVerificationData())) {
+            //todo: later integrate existing pin block mechanism based on counter, coordinated with Redis
             log.warn("Current PIN is incorrect for Card: {}", card.getId());
             throw new ApiResourceException("Current PIN is incorrect for Card", HttpStatus.BAD_REQUEST);
         }
