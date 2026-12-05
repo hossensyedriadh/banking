@@ -39,8 +39,11 @@ public final class CbsEndpoints {
     public static final String CARD_INFO_BY_PAN = BASE + "/cards/v1/pan/{pan}";
     public static final String CARD_INFO_BY_PAN_REWRITE = BASE + "/cards/v1/pan/${pan}";
 
-    public static final String CARD_INFO_LIST = BASE + "/cards/v1/account/{id}";
-    public static final String CARD_INFO_LIST_REWRITE = BASE + "/cards/v1/account/${id}";
+    public static final String CARD_INFO_LIST_BY_CUSTOMER = BASE + "/cards/v1/customer/{customerId}";
+    public static final String CARD_INFO_LIST_BY_CUSTOMER_REWRITE = BASE + "/cards/v1/customer/${customerId}";
+
+    public static final String CARD_INFO_LIST_BY_ACCOUNT = BASE + "/cards/v1/account/{id}";
+    public static final String CARD_INFO_LIST_BY_ACCOUNT_REWRITE = BASE + "/cards/v1/account/${id}";
 
     public static final String CARD_INFO_BY_ID = BASE + "/cards/v1/{id}";
     public static final String CARD_INFO_BY_ID_REWRITE = BASE + "/cards/v1/${id}";

@@ -88,10 +88,17 @@ public class InternetBankingRoutesConfiguration {
                                 .filter(this.delegatedTokenGatewayFilterFactory
                                         .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_INFO_READ))))
                         .uri(cbsBaseUrl))
-                .route("internet-banking-card-info-list-by-account", r -> r.path(InternetBankingEndpoints.CARD_INFO_LIST)
+                .route("internet-banking-card-info-list-by-customer", r -> r.path(InternetBankingEndpoints.CARD_INFO_LIST_BY_CUSTOMER)
                         .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
-                                        InternetBankingEndpoints.CARD_INFO_LIST_REWRITE,
-                                        CbsEndpoints.CARD_INFO_LIST_REWRITE)
+                                        InternetBankingEndpoints.CARD_INFO_LIST_BY_CUSTOMER_REWRITE,
+                                        CbsEndpoints.CARD_INFO_LIST_BY_CUSTOMER_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_INFO_LIST))))
+                        .uri(cbsBaseUrl))
+                .route("internet-banking-card-info-list-by-account", r -> r.path(InternetBankingEndpoints.CARD_INFO_LIST_BY_ACCOUNT)
+                        .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CARD_INFO_LIST_BY_ACCOUNT_REWRITE,
+                                        CbsEndpoints.CARD_INFO_LIST_BY_ACCOUNT_REWRITE)
                                 .filter(this.delegatedTokenGatewayFilterFactory
                                         .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CARD_INFO_LIST))))
                         .uri(cbsBaseUrl))

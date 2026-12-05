@@ -41,6 +41,7 @@ public class SecurityConfiguration {
                         .pathMatchers(HttpMethod.GET, InternetBankingEndpoints.BASE + "/account-products/*").hasAuthority(InternetBankingOAuth2Scopes.ACCOUNT_PRODUCT_INFO_READ)
                         .pathMatchers(HttpMethod.GET, InternetBankingEndpoints.BASE + "/currencies/*").hasAuthority(InternetBankingOAuth2Scopes.CURRENCY_INFO_READ)
                         .pathMatchers(HttpMethod.GET, InternetBankingEndpoints.BASE + "/cards/pan/*").hasAuthority(InternetBankingOAuth2Scopes.CARD_INFO_READ)
+                        .pathMatchers(HttpMethod.GET, InternetBankingEndpoints.BASE + "/cards/for-customer/*").hasAuthority(InternetBankingOAuth2Scopes.CARD_INFO_LIST)
                         .pathMatchers(HttpMethod.GET, InternetBankingEndpoints.BASE + "/cards/for-account/*").hasAuthority(InternetBankingOAuth2Scopes.CARD_INFO_LIST)
                         .pathMatchers(HttpMethod.GET, InternetBankingEndpoints.BASE + "/cards/*").hasAuthority(InternetBankingOAuth2Scopes.CARD_INFO_READ)
                         .pathMatchers(HttpMethod.GET, InternetBankingEndpoints.BASE + "/card-products/*").hasAuthority(InternetBankingOAuth2Scopes.CARD_PRODUCT_INFO_READ)
