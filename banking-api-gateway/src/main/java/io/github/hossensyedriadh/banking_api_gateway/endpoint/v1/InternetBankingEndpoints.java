@@ -27,14 +27,29 @@ public final class InternetBankingEndpoints {
     public static final String BRANCH_INFO = BASE + "/branches/{id}";
     public static final String BRANCH_INFO_REWRITE = BASE + "/branches/(?<id>[^/]+)";
 
-    public static final String CARD_INFO_BY_ID = BASE + "/cards/{id}";
-    public static final String CARD_INFO_BY_ID_REWRITE = BASE + "/cards/(?<id>[^/]+)";
+    public static final String CARD_PRODUCT_INFO = BASE + "/card-products/{id}";
+    public static final String CARD_PRODUCT_INFO_REWRITE = BASE + "/card-products/(?<id>[^/]+)";
 
     public static final String CARD_INFO_BY_PAN = BASE + "/cards/pan/{pan}";
     public static final String CARD_INFO_BY_PAN_REWRITE = BASE + "/cards/pan/(?<pan>[^/]+)";
 
-    public static final String CARD_PIN_VERIFICATION = BASE + "/card-pins/pin-verification";
-    public static final String CARD_PIN_VERIFICATION_REWRITE = BASE + "/card-pins/pin-verification";
+    public static final String CARD_INFO_LIST = BASE + "/cards/for-account/{id}";
+    public static final String CARD_INFO_LIST_REWRITE = BASE + "/cards/for-account/(?<id>[^/]+)";
+
+    public static final String CARD_INFO_BY_ID = BASE + "/cards/{id}";
+    public static final String CARD_INFO_BY_ID_REWRITE = BASE + "/cards/(?<id>[^/]+)";
+
+    public static final String CARD_ACTIVATION = BASE + "/cards/activation";
+    public static final String CARD_ACTIVATION_REWRITE = BASE + "/cards/activation";
+
+    public static final String CARD_BLOCK = BASE + "/cards/block";
+    public static final String CARD_BLOCK_REWRITE = BASE + "/cards/block";
+
+    public static final String CARD_UNBLOCK = BASE + "/cards/unblock";
+    public static final String CARD_UNBLOCK_REWRITE = BASE + "/cards/unblock";
+
+    public static final String CARD_PIN_CHANGE = BASE + "/card-pins/change";
+    public static final String CARD_PIN_CHANGE_REWRITE = BASE + "/card-pins/change";
 
     public static final String TRANSACTIONS_SEARCH = BASE + "/transactions";
     public static final String TRANSACTIONS_SEARCH_REWRITE = BASE + "/transactions";

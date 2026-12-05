@@ -33,11 +33,29 @@ public final class CbsEndpoints {
     public static final String BRANCH_INFO = BASE + "/branches/v1/{id}";
     public static final String BRANCH_INFO_REWRITE = BASE + "/branches/v1/${id}";
 
+    public static final String CARD_PRODUCT_INFO = BASE + "/card-products/v1/{id}";
+    public static final String CARD_PRODUCT_INFO_REWRITE = BASE + "/card-products/v1/${id}";
+
     public static final String CARD_INFO_BY_PAN = BASE + "/cards/v1/pan/{pan}";
     public static final String CARD_INFO_BY_PAN_REWRITE = BASE + "/cards/v1/pan/${pan}";
 
+    public static final String CARD_INFO_LIST = BASE + "/cards/v1/account/{id}";
+    public static final String CARD_INFO_LIST_REWRITE = BASE + "/cards/v1/account/${id}";
+
     public static final String CARD_INFO_BY_ID = BASE + "/cards/v1/{id}";
     public static final String CARD_INFO_BY_ID_REWRITE = BASE + "/cards/v1/${id}";
+
+    public static final String CARD_ACTIVATION = BASE + "/cards/v1/activation";
+    public static final String CARD_ACTIVATION_REWRITE = BASE + "/cards/v1/activation";
+
+    public static final String CARD_TEMP_BLOCK = BASE + "/cards/v1/temporary-block";
+    public static final String CARD_TEMP_BLOCK_REWRITE = BASE + "/cards/v1/temporary-block";
+
+    public static final String CARD_UNBLOCK = BASE + "/cards/v1/unblock";
+    public static final String CARD_UNBLOCK_REWRITE = BASE + "/cards/v1/unblock";
+
+    public static final String CARD_PIN_CHANGE = BASE + "/card-pins/v1/pin-change";
+    public static final String CARD_PIN_CHANGE_REWRITE = BASE + "/card-pins/v1/pin-change";
 
     public static final String CARD_PIN_VERIFICATION = BASE + "/card-pins/v1/verification";
     public static final String CARD_PIN_VERIFICATION_REWRITE = BASE + "/card-pins/v1/verification";

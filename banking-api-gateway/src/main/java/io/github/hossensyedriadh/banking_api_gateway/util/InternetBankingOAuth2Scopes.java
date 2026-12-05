@@ -8,10 +8,15 @@ public final class InternetBankingOAuth2Scopes {
     public static final String ACCOUNT_INFO_LIST = "SCOPE_ibanking.account-info.list";
     public static final String ACCOUNT_INFO_READ = "SCOPE_ibanking.account-info.read";
     public static final String BRANCH_INFO_READ = "SCOPE_ibanking.branch-info.read";
+    public static final String CARD_INFO_LIST = "SCOPE_ibanking.card-info.list";
     public static final String CARD_INFO_READ = "SCOPE_ibanking.card-info.read";
-    public static final String CARD_PIN_VERIFY = "SCOPE_ibanking.card-pin.verify";
+    public static final String CARD_ACTIVATION = "SCOPE_ibanking.card-mgt.activation";
+    public static final String CARD_BLOCK = "SCOPE_ibanking.card-mgt.block";
+    public static final String CARD_UNBLOCK = "SCOPE_ibanking.card-mgt.unblock";
+    public static final String CARD_PIN_CHANGE = "SCOPE_ibanking.card-pin.change";
     public static final String CURRENCY_INFO_READ = "SCOPE_ibanking.currency-info.read";
     public static final String ACCOUNT_PRODUCT_INFO_READ = "SCOPE_ibanking.account-product-info.read";
+    public static final String CARD_PRODUCT_INFO_READ = "SCOPE_ibanking.card-product-info.read";
     public static final String TRANSFER_CREATE = "SCOPE_ibanking.transfer.create";
     public static final String TRANSACTIONS_SEARCH_READ = "SCOPE_ibanking.transactions-search.read";
     public static final String TRANSACTION_READ = "SCOPE_ibanking.transaction.read";
