@@ -23,6 +23,7 @@ import io.github.hossensyedriadh.cbs.product.api.model.CardProductView;
 import io.github.hossensyedriadh.cbs.product.api.service.CardProductService;
 import io.github.hossensyedriadh.cbs.transaction.api.command.ChargeFeeCommand;
 import io.github.hossensyedriadh.cbs.transaction.api.service.TransactionService;
+import jakarta.annotation.Nullable;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.extern.log4j.Log4j2;
@@ -55,11 +56,10 @@ public class CardServiceImpl implements CardService {
     private final HttpServletRequest httpServletRequest;
 
     @Autowired
-    public CardServiceImpl(CardRepository cardRepository, CardStatusHistoryRepository cardStatusHistoryRepository,
-                           CardProductService cardProductService, CardPinServiceImpl cardPinService,
-                           AccountService accountService, TransactionService transactionService,
-                           CardNumberHasher cardNumberHasher, CardMapper cardMapper,
-                           ApplicationEventPublisher applicationEventPublisher, HttpServletRequest httpServletRequest) {
+    public CardServiceImpl(CardRepository cardRepository, CardStatusHistoryRepository cardStatusHistoryRepository, CardProductService cardProductService,
+                           CardPinServiceImpl cardPinService, AccountService accountService, TransactionService transactionService,
+                           CardNumberHasher cardNumberHasher, CardMapper cardMapper, ApplicationEventPublisher applicationEventPublisher,
+                           HttpServletRequest httpServletRequest) {
         this.cardRepository = cardRepository;
         this.cardStatusHistoryRepository = cardStatusHistoryRepository;
         this.cardProductService = cardProductService;
@@ -73,8 +73,12 @@ public class CardServiceImpl implements CardService {
     }
 
     @Override
-    public List<CardView> getCards(Long accountId) {
-        return this.cardRepository.findAllByAccountId(accountId).stream().map(this.cardMapper::toView).toList();
+    public List<CardView> getCardsForCustomer(Long cbsCustomerId, @Nullable Long accountId) {
+        if (accountId != null) {
+            return this.cardRepository.findAllByCustomerIdAndAccountId(cbsCustomerId, accountId).stream().map(this.cardMapper::toView).toList();
+        }
+
+        return this.cardRepository.findAllByCustomerId(cbsCustomerId).stream().map(this.cardMapper::toView).toList();
     }
 
     @Override
@@ -152,11 +156,18 @@ public class CardServiceImpl implements CardService {
             throw new ApiResourceException("Account is not active", HttpStatus.BAD_REQUEST, this.httpServletRequest);
         }
 
+        if (account.getAccountHolders().stream().noneMatch(s -> s.getCustomerId().equals(command.getCustomerId()))) {
+            log.warn("Customer with id: {} is not an account holder of account id: {}", command.getCustomerId(), command.getAccountId());
+
+            throw new ApiResourceException("Customer is not an account holder of this account", HttpStatus.BAD_REQUEST, this.httpServletRequest);
+        }
+
         String generatedPan = CardNumberGenerator.generate(cardProduct.getCardNetwork());
         OffsetDateTime issuedAt = OffsetDateTime.now();
 
         Card card = new Card();
         card.setAccountId(command.getAccountId());
+        card.setCustomerId(command.getCustomerId());
         card.setCardProductId(command.getCardProductId());
         card.setCardNumberHash(this.cardNumberHasher.hash(generatedPan));
         card.setLastFour(generatedPan.substring(Math.max(0, generatedPan.length() - 4)));

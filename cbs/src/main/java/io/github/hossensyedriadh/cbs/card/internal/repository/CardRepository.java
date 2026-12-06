@@ -13,7 +13,9 @@ import java.util.Optional;
 
 @Repository
 public interface CardRepository extends JpaRepository<Card, Long> {
-    List<Card> findAllByAccountId(Long accountId);
+    List<Card> findAllByCustomerIdAndAccountId(Long customerId, Long accountId);
+
+    List<Card> findAllByCustomerId(Long customerId);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select c from Card c where c.id = :id")

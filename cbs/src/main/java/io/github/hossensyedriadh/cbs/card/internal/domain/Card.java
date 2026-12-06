@@ -24,9 +24,11 @@ import java.time.OffsetDateTime;
 @Table(name = "cards", schema = "card", uniqueConstraints = {
         @UniqueConstraint(name = "uk_cards_card_number_hash", columnNames = {"card_number_hash"})
 }, indexes = {
-        @Index(name = "idx_cards_account_id", columnList = "account_id"),
+        @Index(name = "idx_cards_account_holder", columnList = "account_id,customer_id"),
         @Index(name = "idx_cards_card_product_id", columnList = "card_product_id"),
-        @Index(name = "idx_cards_status", columnList = "status")
+        @Index(name = "idx_cards_status", columnList = "status"),
+        @Index(name = "idx_cards_customer_id", columnList = "customer_id"),
+        @Index(name = "idx_cards_replaced_card_id", columnList = "replaced_card_id")
 })
 public class Card {
     @Id
@@ -34,8 +36,11 @@ public class Card {
     @Column(name = "id", nullable = false)
     private Long id;
 
-    @Column(name = "account_id", updatable = false, nullable = false)
+    @Column(name = "account_id", nullable = false)
     private Long accountId;
+
+    @Column(name = "customer_id", nullable = false)
+    private Long customerId;
 
     @Column(name = "card_product_id", updatable = false, nullable = false)
     private Long cardProductId;

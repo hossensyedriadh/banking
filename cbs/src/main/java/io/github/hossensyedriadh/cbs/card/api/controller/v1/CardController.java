@@ -40,18 +40,19 @@ public class CardController {
         binder.registerCustomEditor(String.class, stringTrimmerEditor);
     }
 
-    @Operation(summary = "Get all cards for an account", description = "Retrieves all cards associated with the specified account",
+    @Operation(summary = "Get all cards for a customer", description = "Retrieves all cards associated with the specified customer",
             parameters = {
-                    @Parameter(name = "id", description = "Account ID", required = true)
+                    @Parameter(name = "id", description = "CBS Customer ID", required = true),
+                    @Parameter(name = "accountId", description = "Account ID")
             },
             responses = {
                     @ApiResponse(responseCode = "200", description = "List of cards associated with the account", content = @Content(array = @ArraySchema(schema = @Schema(implementation = CardView.class)))),
                     @ApiResponse(responseCode = "204", description = "No Content", content = @Content)
             })
     @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CARD_LIST)")
-    @GetMapping("/account/{id}")
-    public ResponseEntity<List<CardView>> getCards(@PathVariable("id") Long accountId) {
-        List<CardView> cardViews = this.cardService.getCards(accountId);
+    @GetMapping("/customer/{id}")
+    public ResponseEntity<List<CardView>> getCardsForCustomer(@PathVariable("id") Long customerId, @RequestParam(value = "accountId", required = false) Long accountId) {
+        List<CardView> cardViews = this.cardService.getCardsForCustomer(customerId, accountId);
 
         if (cardViews.isEmpty()) {
             return ResponseEntity.noContent().build();
