@@ -10,6 +10,10 @@ public interface CustomerIdentityService {
 
     Optional<CustomerIdentity> getById(Long id);
 
+    String getSubject();
+
+    Long getCbsCustomerId();
+
     void block(Long id);
 
     void unblock(Long id);
