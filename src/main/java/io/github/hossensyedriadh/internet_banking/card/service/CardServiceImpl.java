@@ -176,6 +176,7 @@ class CardServiceImpl implements CardService {
         CardInfoModel model = new CardInfoModel();
         model.setId(card.getId());
         model.setAccountId(card.getAccountId());
+        model.setCustomerId(card.getCustomerId());
         model.setProductName(product.getProductName());
         model.setCardNetwork(product.getCardNetwork());
         model.setCardType(product.getCardType());
