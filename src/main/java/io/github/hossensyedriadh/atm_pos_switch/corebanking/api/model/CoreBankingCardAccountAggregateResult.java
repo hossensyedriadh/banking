@@ -6,7 +6,7 @@ import io.github.hossensyedriadh.atm_pos_switch.corebanking.api.enumerator.CardS
 import java.time.LocalDate;
 
 public record CoreBankingCardAccountAggregateResult(Long cardId, Long cardProductId, String lastFour, CardStatus cardStatus,
-                                                    LocalDate expiryDate, Long accountId, String accountNumber,
+                                                    LocalDate expiryDate, Long accountId, Long customerId, String accountNumber,
                                                     Long accountProductId, Long branchId, Long currencyId,
                                                     AccountStatus accountStatus) {
 }
