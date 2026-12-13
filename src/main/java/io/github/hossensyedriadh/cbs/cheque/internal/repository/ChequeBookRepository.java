@@ -13,7 +13,9 @@ import java.util.Optional;
 
 @Repository
 public interface ChequeBookRepository extends JpaRepository<ChequeBook, Long> {
-    List<ChequeBook> findAllByAccountId(Long accountId);
+    List<ChequeBook> findAllByCustomerIdAndAccountId(Long customerId, Long accountId);
+
+    List<ChequeBook> findAllByCustomerId(Long customerId);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select cb from ChequeBook cb where cb.id = :id")

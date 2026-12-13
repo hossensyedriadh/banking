@@ -22,6 +22,8 @@ import java.time.OffsetDateTime;
 @Table(name = "cheque_books", schema = "cheque", indexes = {
         @Index(name = "idx_cheque_books_account_id",
                 columnList = "account_id"),
+        @Index(name = "idx_cheque_books_customer_id",
+                columnList = "customer_id"),
         @Index(name = "idx_cheque_books_cheque_product_id",
                 columnList = "cheque_product_id"),
         @Index(name = "idx_cheque_books_status",
@@ -35,6 +37,9 @@ public class ChequeBook {
 
     @Column(name = "account_id", updatable = false, nullable = false)
     private Long accountId;
+
+    @Column(name = "customer_id", updatable = false, nullable = false)
+    private Long customerId;
 
     @Column(name = "cheque_product_id", updatable = false, nullable = false)
     private Long chequeProductId;
