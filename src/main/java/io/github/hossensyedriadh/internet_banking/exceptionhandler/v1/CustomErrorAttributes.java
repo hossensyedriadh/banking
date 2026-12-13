@@ -1,6 +1,6 @@
 package io.github.hossensyedriadh.internet_banking.exceptionhandler.v1;
 
-import org.jspecify.annotations.NonNull;
+import jakarta.annotation.Nonnull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.boot.web.error.ErrorAttributeOptions;
 import org.springframework.boot.webmvc.error.DefaultErrorAttributes;
@@ -14,8 +14,8 @@ import java.util.Map;
 @Component
 public class CustomErrorAttributes extends DefaultErrorAttributes {
     @Override
-    @NonNull
-    public Map<String, @Nullable Object> getErrorAttributes(@NonNull WebRequest webRequest, @NonNull ErrorAttributeOptions options) {
+    @Nonnull
+    public Map<String, @Nullable Object> getErrorAttributes(@Nonnull WebRequest webRequest, @Nonnull ErrorAttributeOptions options) {
         Map<String, Object> errorAttributes = super.getErrorAttributes(webRequest, options);
         errorAttributes.put("timestamp", OffsetDateTime.now(ZoneOffset.UTC));
 

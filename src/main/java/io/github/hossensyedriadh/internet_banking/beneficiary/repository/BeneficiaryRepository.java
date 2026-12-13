@@ -2,8 +2,8 @@ package io.github.hossensyedriadh.internet_banking.beneficiary.repository;
 
 import io.github.hossensyedriadh.internet_banking.beneficiary.entity.Beneficiary;
 import io.github.hossensyedriadh.internet_banking.beneficiary.enumerator.BeneficiaryStatus;
+import jakarta.annotation.Nonnull;
 import jakarta.persistence.LockModeType;
-import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
@@ -24,8 +24,8 @@ public interface BeneficiaryRepository extends JpaRepository<Beneficiary, UUID> 
 
     @EntityGraph(attributePaths = {"bankBranch"})
     @Override
-    @NonNull
-    Optional<Beneficiary> findById(@NonNull UUID id);
+    @Nonnull
+    Optional<Beneficiary> findById(@Nonnull UUID id);
 
     @EntityGraph(attributePaths = {"bankBranch"})
     List<Beneficiary> findAllByCustomerIdentityId(Long customerIdentityId);

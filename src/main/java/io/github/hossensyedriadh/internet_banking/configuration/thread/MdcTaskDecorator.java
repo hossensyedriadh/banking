@@ -2,17 +2,16 @@ package io.github.hossensyedriadh.internet_banking.configuration.thread;
 
 import io.github.hossensyedriadh.internet_banking.context.GatewayAuthenticationContext;
 import io.github.hossensyedriadh.internet_banking.context.GatewayAuthenticationType;
+import jakarta.annotation.Nonnull;
 import org.apache.logging.log4j.ThreadContext;
-import org.jspecify.annotations.NonNull;
 import org.springframework.core.task.TaskDecorator;
 
 import java.util.Map;
 
 public class MdcTaskDecorator implements TaskDecorator {
-
     @Override
-    @NonNull
-    public Runnable decorate(@NonNull Runnable runnable) {
+    @Nonnull
+    public Runnable decorate(@Nonnull Runnable runnable) {
         Map<String, String> callerContext = ThreadContext.getImmutableContext();
         GatewayAuthenticationType authenticationType = GatewayAuthenticationContext.get();
 

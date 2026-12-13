@@ -6,9 +6,9 @@ import io.github.hossensyedriadh.internet_banking.exception.CoreBankingCommunica
 import io.github.hossensyedriadh.internet_banking.exception.CoreBankingException;
 import io.github.hossensyedriadh.internet_banking.exception.CoreBankingTransactionNotFoundException;
 import io.github.hossensyedriadh.internet_banking.http.cbs.model.*;
+import jakarta.annotation.Nonnull;
 import jakarta.validation.Valid;
 import lombok.extern.log4j.Log4j2;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -54,7 +54,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public Optional<CbsAccountResponse> fetchAccountInfo(@NonNull Long accountId) {
+    public Optional<CbsAccountResponse> fetchAccountInfo(@Nonnull Long accountId) {
         try {
             CbsAccountResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/accounts/{id}")
                             .build(accountId))
@@ -70,7 +70,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public Optional<CbsAccountResponse> fetchAccountInfo(@NonNull String accountNumber) {
+    public Optional<CbsAccountResponse> fetchAccountInfo(@Nonnull String accountNumber) {
         try {
             CbsAccountResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/accounts/account-number/{number}")
                             .build(accountNumber))
@@ -86,7 +86,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public Optional<CbsAccountBalanceResponse> fetchAccountBalance(@NonNull Long accountId) {
+    public Optional<CbsAccountBalanceResponse> fetchAccountBalance(@Nonnull Long accountId) {
         try {
             CbsAccountBalanceResponse balanceResponse = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/accounts/{accountId}/balance")
                             .build(accountId))
@@ -102,7 +102,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public Optional<CbsAccountProductResponse> fetchAccountProductInfo(@NonNull Long productId) {
+    public Optional<CbsAccountProductResponse> fetchAccountProductInfo(@Nonnull Long productId) {
         try {
             CbsAccountProductResponse productResponse = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/account-products/{id}")
                             .build(productId))
@@ -118,7 +118,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public Optional<CbsCurrencyResponse> fetchCurrencyInfo(@NonNull Long currencyId) {
+    public Optional<CbsCurrencyResponse> fetchCurrencyInfo(@Nonnull Long currencyId) {
         try {
             CbsCurrencyResponse currencyResponse = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/currencies/{id}")
                             .build(currencyId))
@@ -134,7 +134,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public Optional<CbsBranchResponse> fetchBranchInfo(@NonNull Long branchId) {
+    public Optional<CbsBranchResponse> fetchBranchInfo(@Nonnull Long branchId) {
         try {
             CbsBranchResponse branchResponse = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/branches/{id}")
                             .build(branchId))
@@ -225,7 +225,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public Optional<CbsCardProductResponse> fetchCardProductInfo(@NonNull Long productId) {
+    public Optional<CbsCardProductResponse> fetchCardProductInfo(@Nonnull Long productId) {
         try {
             CbsCardProductResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/card-products/{id}")
                             .build(productId))
@@ -259,7 +259,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public Optional<CbsCardInfoResponse> fetchCard(@NonNull String pan) {
+    public Optional<CbsCardInfoResponse> fetchCard(@Nonnull String pan) {
         String lastFour = pan.substring(Math.max(0, pan.length() - 4));
 
         try {
@@ -276,7 +276,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public Optional<CbsCardInfoResponse> fetchCard(@NonNull Long id) {
+    public Optional<CbsCardInfoResponse> fetchCard(@Nonnull Long id) {
         try {
             CbsCardInfoResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cards/{id}")
                     .build(id)).retrieve().body(CbsCardInfoResponse.class);
@@ -291,7 +291,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public CbsCardInfoResponse activateCard(@NonNull @Valid CbsCardActivationRequest activationRequest) {
+    public CbsCardInfoResponse activateCard(@Nonnull @Valid CbsCardActivationRequest activationRequest) {
         try {
             CbsCardInfoResponse response = this.restClient.post().uri(uriBuilder -> uriBuilder.path("/cards/activataion").build())
                     .body(activationRequest).contentType(MediaType.APPLICATION_JSON)
@@ -312,7 +312,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public CbsCardInfoResponse blockCard(@NonNull @Valid CbsCardBlockRequest blockRequest) {
+    public CbsCardInfoResponse blockCard(@Nonnull @Valid CbsCardBlockRequest blockRequest) {
         try {
             CbsCardInfoResponse response = this.restClient.post().uri(uriBuilder -> uriBuilder.path("/cards/block").build())
                     .body(blockRequest).contentType(MediaType.APPLICATION_JSON)
@@ -333,7 +333,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public CbsCardInfoResponse unblockCard(@NonNull @Valid CbsCardUnblockRequest unblockRequest) {
+    public CbsCardInfoResponse unblockCard(@Nonnull @Valid CbsCardUnblockRequest unblockRequest) {
         try {
             CbsCardInfoResponse response = this.restClient.post().uri(uriBuilder -> uriBuilder.path("/cards/unblock").build())
                     .body(unblockRequest).contentType(MediaType.APPLICATION_JSON)
@@ -354,7 +354,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public void changeCardPin(@NonNull @Valid CbsCardPinChangeRequest changeRequest) {
+    public void changeCardPin(@Nonnull @Valid CbsCardPinChangeRequest changeRequest) {
         try {
             this.restClient.post().uri(uriBuilder -> uriBuilder.path("/card-pins/change").build())
                     .body(changeRequest).contentType(MediaType.APPLICATION_JSON)
@@ -368,7 +368,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public Optional<CbsChequeProductResponse> fetchChequeProductInfo(@NonNull Long productId) {
+    public Optional<CbsChequeProductResponse> fetchChequeProductInfo(@Nonnull Long productId) {
         try {
             CbsChequeProductResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cheque-products/{id}")
                             .build(productId))
@@ -384,7 +384,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public List<CbsChequeBookResponse> fetchChequeBooks(@NonNull Long customerId, @Nullable Long accountId) {
+    public List<CbsChequeBookResponse> fetchChequeBooks(@Nullable Long accountId) {
         PrincipalIdentityModel principalIdentity = this.customerIdentityService.getPrincipal();
         Long cbsCustomerId = principalIdentity.getCustomerIdentity().getCbsCustomerId();
 
@@ -395,15 +395,15 @@ public class CoreBankingSolutionService {
                     .retrieve().body(new ParameterizedTypeReference<>() {
                     });
         } catch (RestClientResponseException e) {
-            log.error("CBS/Gateway returned HTTP {} while trying to fetch cheque books for CBS Customer [ID: {}], Account [ID: {}]", e.getStatusCode().value(), customerId, accountId, e);
+            log.error("CBS/Gateway returned HTTP {} while trying to fetch cheque books for CBS Customer [ID: {}], Account [ID: {}]", e.getStatusCode().value(), cbsCustomerId, accountId, e);
             throw new CoreBankingException("Failed to fetch cheque books", HttpStatus.resolve(e.getStatusCode().value()), e);
         } catch (RestClientException e) {
-            log.error("CBS/Gateway returned invalid response for cheque books for CBS Customer [ID: {}], Account [ID: {}]", customerId, accountId, e);
+            log.error("CBS/Gateway returned invalid response for cheque books for CBS Customer [ID: {}], Account [ID: {}]", cbsCustomerId, accountId, e);
             throw new CoreBankingCommunicationException("Failed to fetch cheque books", e);
         }
     }
 
-    public Optional<CbsChequeBookResponse> fetchChequeBook(@NonNull Long id) {
+    public Optional<CbsChequeBookResponse> fetchChequeBook(@Nonnull Long id) {
         try {
             CbsChequeBookResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cheque-books/{id}")
                     .build(id)).retrieve().body(CbsChequeBookResponse.class);
@@ -418,7 +418,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public List<CbsChequeResponse> fetchCheques(@NonNull Long chequeBookId) {
+    public List<CbsChequeResponse> fetchCheques(@Nonnull Long chequeBookId) {
         try {
             return this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cheques/book/{bookId}")
                             .build(chequeBookId))
@@ -433,7 +433,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public Optional<CbsChequeResponse> fetchCheque(@NonNull Long id) {
+    public Optional<CbsChequeResponse> fetchCheque(@Nonnull Long id) {
         try {
             CbsChequeResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cheques/{id}")
                     .build(id)).retrieve().body(CbsChequeResponse.class);
@@ -448,7 +448,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public Optional<CbsChequeResponse> fetchCheque(@NonNull String number) {
+    public Optional<CbsChequeResponse> fetchChequeByNumber(@Nonnull Long number) {
         try {
             CbsChequeResponse response = this.restClient.get().uri(uriBuilder -> uriBuilder.path("/cheques/number/{chequeNo}")
                     .build(number)).retrieve().body(CbsChequeResponse.class);
@@ -463,7 +463,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public void stopCheque(@NonNull @Valid CbsChequeStopRequest request) {
+    public void stopCheque(@Nonnull @Valid CbsChequeStopRequest request) {
         try {
             this.restClient.post().uri(uriBuilder -> uriBuilder.path("/cheques/stop").build())
                     .body(request).contentType(MediaType.APPLICATION_JSON)
@@ -477,7 +477,7 @@ public class CoreBankingSolutionService {
         }
     }
 
-    public void cancelCheque(@NonNull @Valid CbsChequeCancelRequest request) {
+    public void cancelCheque(@Nonnull @Valid CbsChequeCancelRequest request) {
         try {
             this.restClient.post().uri(uriBuilder -> uriBuilder.path("/cheques/cancellation").build())
                     .body(request).contentType(MediaType.APPLICATION_JSON)
