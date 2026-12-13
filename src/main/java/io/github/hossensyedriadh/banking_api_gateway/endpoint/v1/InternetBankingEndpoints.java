@@ -62,4 +62,28 @@ public final class InternetBankingEndpoints {
 
     public static final String TRANSACTION_TRANSFER = BASE + "/transactions/transfers";
     public static final String TRANSACTION_TRANSFER_REWRITE = BASE + "/transactions/transfers";
+
+    public static final String CHEQUE_PRODUCT_INFO = BASE + "/cheque-products/{id}";
+    public static final String CHEQUE_PRODUCT_INFO_REWRITE = BASE + "/cheque-products/(?<id>[^/]+)";
+
+    public static final String CHEQUE_BOOK_INFO_LIST_BY_CUSTOMER = BASE + "/cheque-books/for-customer/{customerId}";
+    public static final String CHEQUE_BOOK_INFO_LIST_BY_CUSTOMER_REWRITE = BASE + "/cheque-books/for-customer/(?<customerId>[^/]+)";
+
+    public static final String CHEQUE_BOOK_INFO_BY_ID = BASE + "/cheque-books/{id}";
+    public static final String CHEQUE_BOOK_INFO_BY_ID_REWRITE = BASE + "/cheque-books/(?<id>[^/]+)";
+
+    public static final String CHEQUE_LIST_BY_CHEQUE_BOOK = BASE + "/cheques/book/{bookId}";
+    public static final String CHEQUE_LIST_BY_CHEQUE_BOOK_REWRITE = BASE + "/cheques/book/(?<bookId>[^/]+)";
+
+    public static final String CHEQUE_INFO_BY_ID = BASE + "/cheques/{id}";
+    public static final String CHEQUE_INFO_BY_ID_REWRITE = BASE + "/cheques/(?<id>[^/]+)";
+
+    public static final String CHEQUE_INFO_BY_NUMBER = BASE + "/cheques/number/{chequeNo}";
+    public static final String CHEQUE_INFO_BY_NUMBER_REWRITE = BASE + "/cheques/number/(?<chequeNo>[^/]+)";
+
+    public static final String CHEQUE_STOP = BASE + "/cheques/stop";
+    public static final String CHEQUE_STOP_REWRITE = BASE + "/cheques/stop";
+
+    public static final String CHEQUE_CANCEL = BASE + "/cheques/cancellation";
+    public static final String CHEQUE_CANCEL_REWRITE = BASE + "/cheques/cancellation";
 }

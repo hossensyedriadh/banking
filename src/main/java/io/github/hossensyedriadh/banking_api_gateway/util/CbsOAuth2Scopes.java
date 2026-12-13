@@ -23,4 +23,11 @@ public final class CbsOAuth2Scopes {
     public static final String TRANSFER_CREATE = "cbs.transfer.create";
     public static final String TRANSACTIONS_SEARCH_READ = "cbs.transactions-search.read";
     public static final String TRANSACTION_READ = "cbs.transaction.read";
+    public static final String CHEQUE_BOOK_LIST = "cbs.cheque-book.list";
+    public static final String CHEQUE_BOOK_READ = "cbs.cheque-book.read";
+    public static final String CHEQUE_LIST = "cbs.cheque.list";
+    public static final String CHEQUE_READ = "cbs.cheque.read";
+    public static final String CHEQUE_STOP = "cbs.cheque.stop";
+    public static final String CHEQUE_CANCEL = "cbs.cheque.cancel";
+    public static final String CHEQUE_PRODUCT_READ = "cbs.cheque-product.read";
 }

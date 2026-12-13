@@ -77,4 +77,28 @@ public final class CbsEndpoints {
 
     public static final String TRANSACTION_REVERSAL = BASE + "/transactions/v1/reversals";
     public static final String TRANSACTION_REVERSAL_REWRITE = BASE + "/transactions/v1/reversals";
+
+    public static final String CHEQUE_BOOK_INFO_LIST_BY_CUSTOMER = BASE + "/cheque-books/v1/customer/{customerId}";
+    public static final String CHEQUE_BOOK_INFO_LIST_BY_CUSTOMER_REWRITE = BASE + "/cheque-books/v1/customer/${customerId}";
+
+    public static final String CHEQUE_BOOK_INFO_BY_ID = BASE + "/cheque-books/v1/{id}";
+    public static final String CHEQUE_BOOK_INFO_BY_ID_REWRITE = BASE + "/cheque-books/v1/${id}";
+
+    public static final String CHEQUE_LIST_BY_CHEQUE_BOOK = BASE + "/cheques/v1/book/{bookId}";
+    public static final String CHEQUE_LIST_BY_CHEQUE_BOOK_REWRITE = BASE + "/cheques/v1/book/${bookId}";
+
+    public static final String CHEQUE_INFO_BY_ID = BASE + "/cheques/v1/{id}";
+    public static final String CHEQUE_INFO_BY_ID_REWRITE = BASE + "/cheques/v1/${id}";
+
+    public static final String CHEQUE_INFO_BY_NUMBER = BASE + "/cheques/v1/number/{chequeNo}";
+    public static final String CHEQUE_INFO_BY_NUMBER_REWRITE = BASE + "/cheques/v1/number/${chequeNo}";
+
+    public static final String CHEQUE_STOP = BASE + "/cheques/v1/stop";
+    public static final String CHEQUE_STOP_REWRITE = BASE + "/cheques/v1/stop";
+
+    public static final String CHEQUE_CANCEL = BASE + "/cheques/v1/cancellation";
+    public static final String CHEQUE_CANCEL_REWRITE = BASE + "/cheques/v1/cancellation";
+
+    public static final String CHEQUE_PRODUCT_INFO = BASE + "/cheque-products/v1/{id}";
+    public static final String CHEQUE_PRODUCT_INFO_REWRITE = BASE + "/cheque-products/v1/${id}";
 }
