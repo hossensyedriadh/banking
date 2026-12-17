@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.propertyeditors.StringTrimmerEditor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 
@@ -48,6 +49,7 @@ public class ChequeController {
                     @ApiResponse(responseCode = "404", description = "Cheque book not found", content = @Content)
             }
     )
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CHEQUE_LIST)")
     @GetMapping("/book/{bookId}")
     public ResponseEntity<List<ChequeView>> getCheques(@PathVariable("bookId") Long bookId) {
         List<ChequeView> chequeViews = this.chequeService.getCheques(bookId);
@@ -68,6 +70,7 @@ public class ChequeController {
                     @ApiResponse(responseCode = "404", description = "Cheque not found", content = @Content)
             }
     )
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CHEQUE_READ)")
     @GetMapping("/{id}")
     public ResponseEntity<ChequeView> getCheque(@PathVariable("id") Long id) {
         Optional<ChequeView> chequeView = this.chequeService.getCheque(id);
@@ -84,6 +87,7 @@ public class ChequeController {
                     @ApiResponse(responseCode = "404", description = "Cheque not found", content = @Content)
             }
     )
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CHEQUE_READ)")
     @GetMapping("/number/{chequeNo}")
     public ResponseEntity<ChequeView> getChequeByNumber(@PathVariable("chequeNo") Long chequeNo) {
         Optional<ChequeView> chequeView = this.chequeService.getChequeByNumber(chequeNo);
@@ -100,6 +104,7 @@ public class ChequeController {
                     @ApiResponse(responseCode = "404", description = "Cheque not found", content = @Content)
             }
     )
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CHEQUE_STOP)")
     @PostMapping(value = "/stop", consumes = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity<Void> stopCheque(@RequestBody StopChequeCommand command) {
         this.chequeService.stopCheque(command);
@@ -116,7 +121,8 @@ public class ChequeController {
                     @ApiResponse(responseCode = "404", description = "Cheque not found", content = @Content)
             }
     )
-    @PostMapping(value = "/cancel", consumes = {MediaType.APPLICATION_JSON_VALUE})
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CHEQUE_CANCEL)")
+    @PostMapping(value = "/cancellation", consumes = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity<Void> cancelCheque(@RequestBody CancelChequeCommand command) {
         this.chequeService.cancelCheque(command);
 

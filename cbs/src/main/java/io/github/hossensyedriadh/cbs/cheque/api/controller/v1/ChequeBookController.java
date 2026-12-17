@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.propertyeditors.StringTrimmerEditor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -47,9 +48,10 @@ public class ChequeBookController {
                     @ApiResponse(responseCode = "404", description = "Account not found", content = @Content)
             }
     )
-    @GetMapping("/account/{id}")
-    public ResponseEntity<List<ChequeBookView>> getChequeBooks(@PathVariable("id") Long accountId) {
-        List<ChequeBookView> chequeBooks = this.chequeBookService.getChequeBooks(accountId);
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CHEQUE_BOOK_LIST)")
+    @GetMapping("/customer/{id}")
+    public ResponseEntity<List<ChequeBookView>> getChequeBooks(@PathVariable("id") Long customerId, @RequestParam(value = "accountId", required = false) Long accountId) {
+        List<ChequeBookView> chequeBooks = this.chequeBookService.getChequeBooks(customerId, accountId);
 
         if (chequeBooks.isEmpty()) {
             return ResponseEntity.noContent().build();
@@ -65,6 +67,7 @@ public class ChequeBookController {
                     @ApiResponse(responseCode = "404", description = "Cheque book not found", content = @Content)
             }
     )
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CHEQUE_BOOK_READ)")
     @GetMapping("/{id}")
     public ResponseEntity<ChequeBookView> getChequeBook(@PathVariable("id") Long chequeBookId) {
         Optional<ChequeBookView> chequeBookView = this.chequeBookService.getChequeBook(chequeBookId);
@@ -80,7 +83,7 @@ public class ChequeBookController {
                     @ApiResponse(responseCode = "201", description = "Cheque book issued successfully", content = @Content(schema = @Schema(implementation = ChequeBookView.class)))
             }
     )
-    @PostMapping(value = "/", consumes = {MediaType.APPLICATION_JSON_VALUE})
+    @PostMapping(value = "/issuance", consumes = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity<ChequeBookView> issueChequeBook(@RequestBody IssueChequeBookCommand command) {
         ChequeBookView chequeBookView = chequeBookService.issueChequeBook(command);
 
@@ -99,7 +102,7 @@ public class ChequeBookController {
                     @ApiResponse(responseCode = "404", description = "Cheque book not found", content = @Content)
             }
     )
-    @PostMapping(value = "/cancel", consumes = {MediaType.APPLICATION_JSON_VALUE})
+    @PostMapping(value = "/cancellation", consumes = {MediaType.APPLICATION_JSON_VALUE})
     public ResponseEntity<Void> cancelChequeBook(@RequestBody CancelChequeBookCommand command) {
         this.chequeBookService.cancelChequeBook(command);
 

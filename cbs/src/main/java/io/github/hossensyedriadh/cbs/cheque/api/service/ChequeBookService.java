@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ChequeBookService {
-    List<ChequeBookView> getChequeBooks(Long accountId);
+    List<ChequeBookView> getChequeBooks(Long customerId, Long accountId);
 
     Optional<ChequeBookView> getChequeBook(Long id);
 

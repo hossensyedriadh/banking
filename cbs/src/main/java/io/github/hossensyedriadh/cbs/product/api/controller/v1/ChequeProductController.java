@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.propertyeditors.StringTrimmerEditor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -64,6 +65,7 @@ public class ChequeProductController {
                     @ApiResponse(responseCode = "200", description = "OK", content = @Content(schema = @Schema(implementation = ChequeProductView.class))),
                     @ApiResponse(responseCode = "404", description = "Cheque product not found", content = @Content)
             })
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CHEQUE_PRODUCT_READ)")
     @GetMapping("/{id}")
     public ResponseEntity<ChequeProductView> getChequeProductById(@PathVariable("id") Long id) {
         Optional<ChequeProductView> chequeProductView = this.chequeProductService.getChequeProduct(id);
@@ -79,6 +81,7 @@ public class ChequeProductController {
                     @ApiResponse(responseCode = "200", description = "OK", content = @Content(schema = @Schema(implementation = ChequeProductView.class))),
                     @ApiResponse(responseCode = "404", description = "Cheque product not found", content = @Content)
             })
+    @PreAuthorize("hasAuthority(T(io.github.hossensyedriadh.cbs.util.OAuth2Scopes).CHEQUE_PRODUCT_READ)")
     @GetMapping("/code/{code}")
     public ResponseEntity<ChequeProductView> getChequeProductByCode(@PathVariable("code") String code) {
         Optional<ChequeProductView> chequeProductView = this.chequeProductService.getChequeProductByCode(code);

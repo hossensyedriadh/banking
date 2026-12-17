@@ -74,8 +74,12 @@ public class ChequeBookServiceImpl implements ChequeBookService {
     }
 
     @Override
-    public List<ChequeBookView> getChequeBooks(Long accountId) {
-        return this.chequeBookRepository.findAllByAccountId(accountId).stream().map(this.chequeBookMapper::toView).toList();
+    public List<ChequeBookView> getChequeBooks(Long customerId, Long accountId) {
+        if (accountId != null) {
+            return this.chequeBookRepository.findAllByCustomerIdAndAccountId(customerId, accountId).stream().map(this.chequeBookMapper::toView).toList();
+        }
+
+        return this.chequeBookRepository.findAllByCustomerId(customerId).stream().map(this.chequeBookMapper::toView).toList();
     }
 
     @Override
