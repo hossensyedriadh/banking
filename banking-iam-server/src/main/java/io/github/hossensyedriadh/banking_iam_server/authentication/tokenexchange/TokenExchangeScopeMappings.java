@@ -43,7 +43,14 @@ public final class TokenExchangeScopeMappings {
             Map.entry(InternetBankingOAuth2Scopes.CARD_PRODUCT_INFO_READ, CbsOAuth2Scopes.CARD_PRODUCT_READ),
             Map.entry(InternetBankingOAuth2Scopes.TRANSFER_CREATE, CbsOAuth2Scopes.TRANSFER_CREATE),
             Map.entry(InternetBankingOAuth2Scopes.TRANSACTIONS_SEARCH_READ, CbsOAuth2Scopes.TRANSACTIONS_SEARCH_READ),
-            Map.entry(InternetBankingOAuth2Scopes.TRANSACTION_READ, CbsOAuth2Scopes.TRANSACTION_READ)
+            Map.entry(InternetBankingOAuth2Scopes.TRANSACTION_READ, CbsOAuth2Scopes.TRANSACTION_READ),
+            Map.entry(InternetBankingOAuth2Scopes.CHEQUE_BOOK_LIST, CbsOAuth2Scopes.CHEQUE_BOOK_LIST),
+            Map.entry(InternetBankingOAuth2Scopes.CHEQUE_BOOK_READ, CbsOAuth2Scopes.CHEQUE_BOOK_READ),
+            Map.entry(InternetBankingOAuth2Scopes.CHEQUE_LIST, CbsOAuth2Scopes.CHEQUE_LIST),
+            Map.entry(InternetBankingOAuth2Scopes.CHEQUE_READ, CbsOAuth2Scopes.CHEQUE_READ),
+            Map.entry(InternetBankingOAuth2Scopes.CHEQUE_STOP, CbsOAuth2Scopes.CHEQUE_STOP),
+            Map.entry(InternetBankingOAuth2Scopes.CHEQUE_CANCEL, CbsOAuth2Scopes.CHEQUE_CANCEL),
+            Map.entry(InternetBankingOAuth2Scopes.CHEQUE_PRODUCT_READ, CbsOAuth2Scopes.CHEQUE_PRODUCT_READ)
     );
 
     public static final Map<String, String> INTERNET_BANKING_SERVICE_TO_CBS = Map.ofEntries(

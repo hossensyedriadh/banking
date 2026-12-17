@@ -22,12 +22,20 @@ public final class InternetBankingOAuth2Scopes {
     public static final String TRANSFER_CREATE = "ibanking.transfer.create";
     public static final String TRANSACTIONS_SEARCH_READ = "ibanking.transactions-search.read";
     public static final String TRANSACTION_READ = "ibanking.transaction.read";
+    public static final String CHEQUE_BOOK_LIST = "ibanking.cheque-book-info.list";
+    public static final String CHEQUE_BOOK_READ = "ibanking.cheque-book-info.read";
+    public static final String CHEQUE_LIST = "ibanking.cheque-info.list";
+    public static final String CHEQUE_READ = "ibanking.cheque-info.read";
+    public static final String CHEQUE_STOP = "ibanking.cheque-mgt.stop";
+    public static final String CHEQUE_CANCEL = "ibanking.cheque-mgt.cancel";
+    public static final String CHEQUE_PRODUCT_READ = "ibanking.cheque-product-info.read";
 
     public static Set<String> forUserClient() {
         return Set.of(BALANCE_READ, ACCOUNT_INFO_LIST, ACCOUNT_INFO_READ, BRANCH_INFO_READ, CARD_INFO_LIST,
                 CARD_INFO_READ, CARD_ACTIVATION, CARD_BLOCK, CARD_UNBLOCK, CARD_PIN_CHANGE,
                 CURRENCY_INFO_READ, ACCOUNT_PRODUCT_INFO_READ, CARD_PRODUCT_INFO_READ, TRANSFER_CREATE,
-                TRANSACTIONS_SEARCH_READ, TRANSACTION_READ);
+                TRANSACTIONS_SEARCH_READ, TRANSACTION_READ, CHEQUE_BOOK_LIST, CHEQUE_BOOK_READ, CHEQUE_LIST,
+                CHEQUE_READ, CHEQUE_STOP, CHEQUE_CANCEL);
     }
 
     public static Set<String> forMachineClient() {
