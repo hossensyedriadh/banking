@@ -48,7 +48,7 @@ class CardAccountLookupServiceImpl implements CardAccountLookupService {
             }
 
             return new CoreBankingCardAccountAggregateResult(cardResponse.getId(), cardResponse.getCardProductId(), cardResponse.getLastFour(), cardResponse.getStatus(),
-                    cardResponse.getExpiryDate(), cardResponse.getAccountId(), accountResponse.getAccountNumber(), accountResponse.getProductId(), accountResponse.getBranchId(), accountResponse.getCurrencyId(),
+                    cardResponse.getExpiryDate(), cardResponse.getAccountId(), cardResponse.getCustomerId(), accountResponse.getAccountNumber(), accountResponse.getProductId(), accountResponse.getBranchId(), accountResponse.getCurrencyId(),
                     accountResponse.getStatus());
         } catch (RestClientResponseException e) {
             log.error("CBS/Gateway returned HTTP {} for card-account lookup", e.getStatusCode().value(), e);
