@@ -21,6 +21,9 @@ public class CbsCardInfoResponse implements Serializable {
     @JsonProperty("account_id")
     private Long accountId;
 
+    @JsonProperty("customer_id")
+    private Long customerId;
+
     @JsonProperty("card_product_id")
     private Long cardProductId;
 

@@ -1,6 +1,6 @@
 package io.github.hossensyedriadh.internet_banking.configuration.security;
 
-import org.jspecify.annotations.NonNull;
+import jakarta.annotation.Nonnull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.authorization.AuthorizationManager;
@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 @Component
 public class OidcUserAuthorizationManager implements AuthorizationManager<RequestAuthorizationContext> {
     @Override
-    public @Nullable AuthorizationResult authorize(@NonNull Supplier<? extends @Nullable Authentication> authenticationSupplier, RequestAuthorizationContext object) {
+    public @Nullable AuthorizationResult authorize(@Nonnull Supplier<? extends @Nullable Authentication> authenticationSupplier, RequestAuthorizationContext object) {
         Authentication authentication = authenticationSupplier.get();
 
         boolean authorized = authentication.isAuthenticated()

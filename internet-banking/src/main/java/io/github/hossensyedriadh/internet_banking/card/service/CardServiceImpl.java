@@ -21,6 +21,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -48,6 +49,10 @@ class CardServiceImpl implements CardService {
     public List<CardInfoModel> fetchCards(Long accountId, CardStatus status) {
         List<CbsCardInfoResponse> cards = this.coreBankingSolution.fetchCardList(accountId);
 
+        if (cards == null) {
+            return Collections.emptyList();
+        }
+
         if (status != null) {
             cards = cards.stream().filter(card -> card.getStatus() == status).toList();
         }
@@ -56,9 +61,10 @@ class CardServiceImpl implements CardService {
                 .collect(Collectors.toMap(Function.identity(), productId -> CompletableFuture.supplyAsync(() -> this.coreBankingSolution.fetchCardProductInfo(productId), this.taskExecutor)
                         .handle((product, exception) -> {
                             if (exception != null) {
-                                log.warn("Failed to fetch card product with ID: {}", productId, exception);
+                                log.error("Failed to fetch card product with ID: {}", productId, exception);
                                 return Optional.empty();
                             }
+
                             return product;
                         })));
 
@@ -176,6 +182,7 @@ class CardServiceImpl implements CardService {
         CardInfoModel model = new CardInfoModel();
         model.setId(card.getId());
         model.setAccountId(card.getAccountId());
+        model.setCustomerId(card.getCustomerId());
         model.setProductName(product.getProductName());
         model.setCardNetwork(product.getCardNetwork());
         model.setCardType(product.getCardType());

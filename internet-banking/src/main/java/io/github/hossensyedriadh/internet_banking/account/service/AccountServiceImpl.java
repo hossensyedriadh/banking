@@ -9,13 +9,14 @@ import io.github.hossensyedriadh.internet_banking.common.CurrencyModel;
 import io.github.hossensyedriadh.internet_banking.exception.ResourceException;
 import io.github.hossensyedriadh.internet_banking.http.cbs.CoreBankingSolutionService;
 import io.github.hossensyedriadh.internet_banking.http.cbs.model.*;
+import jakarta.annotation.Nonnull;
 import lombok.extern.log4j.Log4j2;
-import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -39,15 +40,18 @@ class AccountServiceImpl implements AccountService {
     public List<AccountOverviewModel> overview() {
         List<CbsAccountResponse> bankAccounts = this.coreBankingSolutionService.fetchBankAccounts();
 
+        if (bankAccounts == null) {
+            return Collections.emptyList();
+        }
+
         ConcurrentMap<Long, CompletableFuture<CbsCurrencyResponse>> currencies = new ConcurrentHashMap<>();
         ConcurrentMap<Long, CompletableFuture<CbsAccountProductResponse>> products = new ConcurrentHashMap<>();
         ConcurrentMap<Long, CompletableFuture<CbsBranchResponse>> branches = new ConcurrentHashMap<>();
 
-        List<CompletableFuture<AccountOverviewModel>> futures = bankAccounts.stream()
-                .map(account -> CompletableFuture.supplyAsync(
-                        () -> this.prepareAccountOverview(account, currencies, products, branches),
-                        this.taskExecutor
-                )).toList();
+        List<CompletableFuture<AccountOverviewModel>> futures = bankAccounts.stream().map(account -> CompletableFuture.supplyAsync(
+                () -> this.prepareAccountOverview(account, currencies, products, branches),
+                this.taskExecutor
+        )).toList();
 
         return futures.stream().map(CompletableFuture::join).toList();
     }
@@ -64,7 +68,7 @@ class AccountServiceImpl implements AccountService {
         return this.prepareAccountOverview(account.get(), new ConcurrentHashMap<>(), new ConcurrentHashMap<>(), new ConcurrentHashMap<>());
     }
 
-    @NonNull
+    @Nonnull
     private AccountOverviewModel prepareAccountOverview(CbsAccountResponse account, ConcurrentMap<Long, CompletableFuture<CbsCurrencyResponse>> currencies,
                                                         ConcurrentMap<Long, CompletableFuture<CbsAccountProductResponse>> products, ConcurrentMap<Long, CompletableFuture<CbsBranchResponse>> branches) {
         CompletableFuture<CbsAccountBalanceResponse> balanceFuture = CompletableFuture.supplyAsync(

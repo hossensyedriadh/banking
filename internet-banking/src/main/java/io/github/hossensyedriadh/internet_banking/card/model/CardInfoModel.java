@@ -23,6 +23,8 @@ public class CardInfoModel implements Serializable {
 
     private Long accountId;
 
+    private Long customerId;
+
     private String productName;
 
     private CardType cardType;
