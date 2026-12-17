@@ -20,4 +20,11 @@ public final class InternetBankingOAuth2Scopes {
     public static final String TRANSFER_CREATE = "SCOPE_ibanking.transfer.create";
     public static final String TRANSACTIONS_SEARCH_READ = "SCOPE_ibanking.transactions-search.read";
     public static final String TRANSACTION_READ = "SCOPE_ibanking.transaction.read";
+    public static final String CHEQUE_BOOK_LIST = "SCOPE_ibanking.cheque-book-info.list";
+    public static final String CHEQUE_BOOK_READ = "SCOPE_ibanking.cheque-book-info.read";
+    public static final String CHEQUE_LIST = "SCOPE_ibanking.cheque-info.list";
+    public static final String CHEQUE_READ = "SCOPE_ibanking.cheque-info.read";
+    public static final String CHEQUE_STOP = "SCOPE_ibanking.cheque-mgt.stop";
+    public static final String CHEQUE_CANCEL = "SCOPE_ibanking.cheque-mgt.cancel";
+    public static final String CHEQUE_PRODUCT_INFO_READ = "SCOPE_ibanking.cheque-product-info.read";
 }

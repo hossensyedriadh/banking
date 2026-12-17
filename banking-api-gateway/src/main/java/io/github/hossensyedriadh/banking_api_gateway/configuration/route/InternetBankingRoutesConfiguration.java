@@ -160,6 +160,62 @@ public class InternetBankingRoutesConfiguration {
                                 .filter(this.delegatedTokenGatewayFilterFactory
                                         .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.TRANSFER_CREATE))))
                         .uri(cbsBaseUrl))
+                .route("internet-banking-cheque-product-info", r -> r.path(InternetBankingEndpoints.CHEQUE_PRODUCT_INFO)
+                        .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CHEQUE_PRODUCT_INFO_REWRITE,
+                                        CbsEndpoints.CHEQUE_PRODUCT_INFO_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CHEQUE_PRODUCT_INFO_READ))))
+                        .uri(cbsBaseUrl))
+                .route("internet-banking-cheque-book-info-list-by-customer", r -> r.path(InternetBankingEndpoints.CHEQUE_BOOK_INFO_LIST_BY_CUSTOMER)
+                        .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CHEQUE_BOOK_INFO_LIST_BY_CUSTOMER_REWRITE,
+                                        CbsEndpoints.CHEQUE_BOOK_INFO_LIST_BY_CUSTOMER_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CHEQUE_BOOK_LIST))))
+                        .uri(cbsBaseUrl))
+                .route("internet-banking-cheque-book-info-by-id", r -> r.path(InternetBankingEndpoints.CHEQUE_BOOK_INFO_BY_ID)
+                        .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CHEQUE_BOOK_INFO_BY_ID_REWRITE,
+                                        CbsEndpoints.CHEQUE_BOOK_INFO_BY_ID_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CHEQUE_BOOK_READ))))
+                        .uri(cbsBaseUrl))
+                .route("internet-banking-cheque-info-list-by-cheque-book", r -> r.path(InternetBankingEndpoints.CHEQUE_LIST_BY_CHEQUE_BOOK)
+                        .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CHEQUE_LIST_BY_CHEQUE_BOOK_REWRITE,
+                                        CbsEndpoints.CHEQUE_LIST_BY_CHEQUE_BOOK_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CHEQUE_LIST))))
+                        .uri(cbsBaseUrl))
+                .route("internet-banking-cheque-info-by-id", r -> r.path(InternetBankingEndpoints.CHEQUE_INFO_BY_ID)
+                        .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CHEQUE_INFO_BY_ID_REWRITE,
+                                        CbsEndpoints.CHEQUE_INFO_BY_ID_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CHEQUE_READ))))
+                        .uri(cbsBaseUrl))
+                .route("internet-banking-cheque-info-by-cheque-number", r -> r.path(InternetBankingEndpoints.CHEQUE_INFO_BY_NUMBER)
+                        .and().method(HttpMethod.GET).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CHEQUE_INFO_BY_NUMBER_REWRITE,
+                                        CbsEndpoints.CHEQUE_INFO_BY_NUMBER_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CHEQUE_READ))))
+                        .uri(cbsBaseUrl))
+                .route("internet-banking-cheque-stop", r -> r.path(InternetBankingEndpoints.CHEQUE_STOP)
+                        .and().method(HttpMethod.POST).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CHEQUE_STOP_REWRITE,
+                                        CbsEndpoints.CHEQUE_STOP_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CHEQUE_STOP))))
+                        .uri(cbsBaseUrl))
+                .route("internet-banking-cheque-cancel", r -> r.path(InternetBankingEndpoints.CHEQUE_CANCEL)
+                        .and().method(HttpMethod.POST).filters(f -> f.rewritePath(
+                                        InternetBankingEndpoints.CHEQUE_CANCEL_REWRITE,
+                                        CbsEndpoints.CHEQUE_CANCEL_REWRITE)
+                                .filter(this.delegatedTokenGatewayFilterFactory
+                                        .apply(new DelegatedTokenGatewayFilterFactory.Config(ChannelType.INTERNET_BANKING, InternetBankingOAuth2Scopes.CHEQUE_CANCEL))))
+                        .uri(cbsBaseUrl))
                 .build();
     }
 }
